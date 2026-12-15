@@ -1,113 +1,194 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Gangbuk-gu Visitor Map</title>
-
-<link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-
-<div id="app">
-
-  <header>
-    <div class="titlebar">
-      <div>
-        <h1 data-i18n="appTitle">수유동 성당 순례자 지도</h1>
-        <div class="sub" data-i18n="appSubtitle">수유동성당 WYD 분과</div>
-      </div>
-      <div class="langs">
-        <button data-lang="ko" class="active">KO</button>
-        <button data-lang="en">EN</button>
-        <button data-lang="it">IT</button>
-        <button data-lang="es">ES</button>
-        <button data-lang="pt">PT</button>
-      </div>
-    </div>
-    <a id="subwayMapLink" href="https://www.seoulmetro.co.kr/kr/cyberStation.do" target="_blank" rel="noopener" class="subwaymap-btn" data-i18n="subwayMapBtn">🚇 지하철 노선도</a>
-  </header>
-
-  <div class="chipzone">
-    <div class="chipgroup">
-      <div class="eyebrow" data-i18n="groupSafety">안전 · 응급</div>
-      <div class="chiprow" id="chips-safety"></div>
-    </div>
-    <div class="chipgroup">
-      <div class="eyebrow" data-i18n="groupConvenience">편의 · 교통</div>
-      <div class="chiprow" id="chips-conv"></div>
-    </div>
-  </div>
-
-  <div id="mapwrap">
-    <div id="map"></div>
-    <div id="locateBtn" title="my location">📍</div>
-    <div id="centerPin" hidden>📍</div>
-    <div id="pickBar" hidden>
-      <button id="pickConfirm" data-i18n="pickHere">여기서 출발</button>
-      <button id="pickCancel" data-i18n="cancel">취소</button>
-    </div>
-  </div>
-
-  <div id="sheet">
-    <div class="sheet-handle" id="sheetHandle">
-      <div class="bar"></div>
-      <div class="row">
-        <div class="name" id="sheetTitle">
-          <span data-i18n="pickCategory">위 카테고리를 선택하세요</span>
-        </div>
-        <div class="count" id="sheetCount"></div>
-      </div>
-    </div>
-    <div id="list"></div>
-
-    <div id="routeView" hidden>
-      <div class="route-head">
-        <button id="routeBack" data-i18n="back">뒤로</button>
-        <div class="route-dest">
-          <span class="lbl" data-i18n="destLabel">도착</span>
-          <span id="routeDestName"></span>
-        </div>
-      </div>
-
-      <div class="route-origin">
-        <span class="lbl" data-i18n="originLabel">출발</span>
-        <span id="originName"></span>
-        <div class="origin-actions">
-          <button id="originPickBtn" data-i18n="originPickOnMap">지도에서 선택</button>
-          <button id="originSearchBtn" data-i18n="originSearch">장소 검색</button>
-        </div>
-      </div>
-
-      <div id="originSearchBox" hidden>
-        <input id="originQuery" type="search" />
-        <div id="originResults"></div>
-      </div>
-
-      <div class="route-modes">
-        <button class="mode active" data-mode="walk"><span>🚶</span><span data-i18n="modeWalk">도보</span></button>
-        <button class="mode" data-mode="transit"><span>🚇</span><span data-i18n="modeTransit">대중교통</span></button>
-        <button class="mode" data-mode="car"><span>🚗</span><span data-i18n="modeCar">자동차</span></button>
-      </div>
-
-      <div id="routeResult"></div>
-    </div>
-  </div>
-
-</div>
-
-<div id="setup" style="display:none;">
-  <div class="box">
-    <h2>⚠️ Kakao Maps API key required</h2>
-    <p>이 페이지를 작동시키려면 카카오 JavaScript 키가 필요합니다. (To run this page, a Kakao JavaScript key is required.)</p>
-    <ol>
-      <li>developers.kakao.com 에서 애플리케이션을 만들고 JavaScript 키를 발급받으세요.</li>
-      <li>콘솔 &gt; 플랫폼 &gt; Web 에 이 페이지가 배포될 도메인을 등록하세요.</li>
-      <li><code>config.js</code> 의 <code>KAKAO_APP_KEY</code> 값을 발급받은 키로 바꾼 뒤 다시 배포하세요.</li>
-    </ol>
-  </div>
-</div>
-
-<script type="module" src="map.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suyu Guide · Seoul</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182e39;background:#fff;font:15px Arial,'Apple SD Gothic Neo',sans-serif}button,a,input{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;background:none;padding:0}header,.row,.actions,.tools,.mark{display:flex;align-items:center;gap:10px}header{height:72px;padding:0 26px;border-bottom:1px solid #dde5e6}header strong{font-size:23px;letter-spacing:-1px}header small{border-left:1px solid #d9dfdf;padding-left:15px;margin-left:6px;color:#587078}.mark{background:#006858;color:white;border-radius:13px;width:38px;height:38px;justify-content:center}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.push{margin-left:auto}.lang{display:flex;padding:3px;background:#eff3f3;border-radius:10px}.lang button{padding:7px 12px;font-size:13px;border-radius:8px}.lang .on{background:white;box-shadow:0 1px 4px #1232;font-weight:bold}main{height:calc(100dvh - 72px);display:grid;grid-template-columns:410px 1fr}aside{min-width:0;display:flex;flex-direction:column;min-height:0;z-index:2;box-shadow:4px 0 15px #1231}.intro{padding:25px 23px 14px}h1{margin:0 0 16px;font-size:28px;letter-spacing:-1px}label{border:1px solid #d6e0df;border-radius:12px;padding:12px 14px;color:#64787a}input{border:0;outline:none;width:100%;background:none;color:#152d33;font-size:16px}label:focus-within{outline:2px solid #198973}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.chips button,.tools button,.actions>*{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dae4e3;border-radius:24px;padding:9px 12px;font-size:13px;font-weight:600;background:white}.chips .on,.actions .primary{background:#006858;color:white;border-color:#006858}.chips svg,.tools svg,.actions svg{width:16px;height:16px}#meta,footer{font-size:12px;color:#586d72;padding:13px 23px;background:#f6f8f8;border-block:1px solid #e7eded}#list{overflow:auto;flex:1}.place{width:100%;display:flex;gap:13px;align-items:center;text-align:left;padding:18px 21px;border-bottom:1px solid #e8eeee}.place:hover,.selected{background:#eef9f5}.selected{box-shadow:inset 4px 0 #00806a}.ico{display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--c) 11%,white);color:var(--c);width:43px;height:43px;flex:none}.place b{font-size:16px;letter-spacing:-.3px}.place small,dialog small{display:block;color:#64777d;margin-top:5px;line-height:1.5}.distance{font-size:13px;white-space:nowrap;font-weight:600}.place>svg{width:15px;color:#829595}footer button{text-decoration:underline}#area{min-width:0;position:relative;overflow:hidden;background:#edf2ed}#map,#plot{position:absolute;inset:0}#plot{background:radial-gradient(#b9cec8 1px,transparent 1px) 0 0/17px 17px,#ecf3ee}#plot:before{content:'';position:absolute;inset:22% 24%;border:1px dashed #93bdb4;border-radius:100%;box-shadow:0 0 0 85px #beded328,0 0 0 170px #bfdfd430}.tools{position:absolute;top:18px;left:18px;right:18px;flex-wrap:wrap;pointer-events:none}.tools button{pointer-events:auto;padding:12px 15px;box-shadow:0 2px 8px #1d3b4220;border:none}.tools .on{color:white;background:#006858}.pin{position:absolute;display:grid;place-items:center;background:var(--c);color:white;border:3px solid white;width:39px;height:39px;border-radius:50%;box-shadow:0 2px 7px #112d3850;z-index:2}.pin:hover,.pin:focus,.pin.active{z-index:6;outline:4px solid #00685836}.pin span{position:absolute;top:38px;white-space:nowrap;color:#163436;background:white;border-radius:7px;font-size:12px;font-weight:bold;padding:5px 8px;box-shadow:0 1px 6px #1232}.pin.wide{width:45px;height:45px}.pin.wide span{top:45px}#plot .pin{transform:translate(-50%,-50%)}#state{position:absolute;bottom:24px;left:15px;padding:6px 9px;font-size:12px;background:#fffe;border-radius:7px;max-width:85%}#state:empty{display:none}dialog{color:inherit;border:0;border-radius:23px;width:min(390px,93vw);padding:25px;box-shadow:0 10px 55px #1233}dialog::backdrop{background:#132c3960}dialog h2{margin:18px 0 4px;letter-spacing:-.6px}dialog p{line-height:1.6}dialog a{color:#006858}#close{font-size:25px;float:right;width:36px;height:36px;border-radius:100%;background:#eff3f3}.actions{margin:18px 0;flex-wrap:wrap}.actions>*{text-decoration:none;padding:13px 15px}.address{background:#f2f6f5;border-radius:12px;padding:14px;line-height:1.6}.address button{float:right;padding:5px}.empty{padding:24px}.maplibregl-marker.pin{position:absolute}.maplibregl-ctrl-attrib{font-size:10px}
+@media(max-width:760px){header{height:57px;padding:0 14px}header small{display:none}header strong{font-size:20px}.mark{height:33px;width:33px}main{height:calc(100dvh - 57px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(245px,42%) 1fr}#area{grid-row:1}.intro{padding:14px 15px 10px}h1{display:none}.chips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;margin-top:10px}.chips button{flex:none;padding:9px 12px}label{padding:10px 12px}.tools{top:10px;left:10px;gap:6px}.tools button{padding:10px 12px;font-size:12px}.place{padding:13px 16px}#meta,footer{padding:9px 15px}.pin{width:32px;height:32px;border-width:2px}.pin svg{width:18px}.pin span{top:32px}.pin.wide{width:36px;height:36px}.pin.wide span{top:36px}#state{bottom:4px;left:4px;font-size:10px}aside{overflow:hidden}.place b{font-size:15px}}@media(max-height:610px){main{height:auto;grid-template-rows:310px auto;grid-template-columns:minmax(0,1fr)}#area{grid-row:1}}
+#facilities{display:flex;flex-direction:column;min-height:0;flex:1}
+#togglePanel{display:flex;align-items:center;justify-content:center;gap:6px;flex:none;align-self:center;width:44px;height:44px;border-radius:50%;color:white;font-weight:600;font-size:14px;touch-action:none;user-select:none}
+#togglePanel[aria-expanded="true"] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#togglePanel svg.arrowIcon{width:34px;height:34px;padding:6px;border-radius:50%;background:#006858;stroke-width:2.4;box-shadow:0 2px 6px #153a3633}
+#togglePanel:hover .arrowIcon{background:#005849}
+@media(min-width:761px) and (min-height:611px){main:not(.folded) .intro{padding-top:18px}h1{padding-right:42px}}
+#togglePanel:focus-visible{outline:2px solid #006858;outline-offset:-3px}
+#togglePanel svg{width:18px;height:18px}
+main.folded{position:relative;height:calc(100dvh - 72px);grid-template-columns:minmax(0,1fr);grid-template-rows:100% 0fr}
+.folded #area{grid-row:1}
+.folded #facilities{display:none}
+main.folded aside{position:absolute;inset:auto auto calc(34px + env(safe-area-inset-bottom,0px)) 50%;transform:translateX(-50%);z-index:10;overflow:visible;box-shadow:none}
+.folded #togglePanel{width:auto;min-width:86px;padding:0 17px;height:44px;border:1px solid #fff9;border-radius:999px;background:#006858;color:white;box-shadow:0 3px 12px #153a3640;white-space:nowrap;gap:7px}
+.folded #togglePanel:hover{background:#005849}
+.folded #togglePanel:focus-visible{outline-color:white;outline-offset:-4px}
+#togglePanel .listIcon,.folded #togglePanel .arrowIcon{display:none}
+.folded #togglePanel .listIcon{display:block}
+@media(max-width:760px){.folded #state{bottom:2px;max-width:calc(100% - 80px)}}
+@media(max-width:760px){main.folded{height:calc(100dvh - 57px)}.intro{padding-top:6px}}
+@media(max-width:760px) and (min-height:611px){main{grid-template-rows:42% 1fr;transition:grid-template-rows .22s ease}}
+@media(prefers-reduced-motion:reduce){main{transition:none}}
+main:not(.folded) aside{position:relative;overflow:visible;z-index:10}
+main:not(.folded) #togglePanel{position:absolute;z-index:2;right:12px;top:10px}
+@media(max-width:760px),(max-height:610px){
+ main:not(.folded) #togglePanel{top:auto;bottom:calc(100% + 5px);right:50%;transform:translateX(50%)}
+ main:not(.folded) .intro{padding-top:12px}
+ main:not(.folded) #state{max-width:calc(50% - 28px)}
+}
+main.instant{transition:none}
+#browse{display:flex;flex-direction:column;min-height:0;flex:1}
+#browse[hidden],#placeView[hidden]{display:none}
+#placeView{min-height:0;display:flex;flex:1;flex-direction:column}
+#backList{align-self:flex-start;padding:0 16px;min-height:48px;color:#006858;font-weight:600;border-radius:10px}
+#backList:hover{background:#edf8f5}
+#placeDetail{overflow:auto;padding:12px 20px 22px;border-top:1px solid #e5eeeb;line-height:1.5}
+#placeDetail h2{margin:12px 0 2px;line-height:1.2}
+#placeDetail small{display:block;color:#526b73;margin-top:4px}
+#placeDetail>a{color:#006858}
+#placeDetail .ico{width:34px;height:34px}
+#placeDetail .actions{margin:12px 0}
+#area .pin.active{z-index:8;background:transparent;outline:none;border:0;box-shadow:none;width:36px;height:36px}
+#area .pin.active:before{content:"";position:absolute;inset:0;background:#d43645;border:2px solid white;border-radius:50% 50% 50% 3px;transform:rotate(-45deg);box-shadow:0 2px 6px #20263850}
+#area .pin.active svg{position:relative;color:white}
+#area .pin.active:focus-visible{outline:3px solid #072a41}
+#plot .pin.active{transform:translate(-50%,calc(-50% - 24px))}
+</style>
+<header><div class="mark"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM12 6v8m-3-5h6"/></svg></div><strong>Suyu Guide</strong><small>WYD 2027 · Seoul</small><div class="lang push"><button id="en">EN</button><button id="ko">한국어</button></div></header>
+<main><aside><button id="togglePanel" aria-controls="facilities" aria-expanded="true"><svg class="listIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg><svg class="arrowIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span></span></button><div id="facilities"><div id="browse"><div class="intro"><h1></h1><label class="row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search"></label><div class="chips"></div></div><div id="meta"></div><div id="list"></div><footer class="row"><span id="foot"></span><button class="push" id="info"></button></footer></div>
+<section id="placeView" hidden aria-labelledby="placeName">
+<button class="row" id="backList"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button>
+<div id="placeDetail"></div></section></div></aside>
+<section id="area"><div id="map"></div><div id="plot"></div><div class="tools"><button id="home"></button><button id="gps"></button></div><div id="state" role="status"></div></section></main>
+<dialog><button id="close" aria-label="Close">×</button><div id="detail"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),paths=['M12 3v7M9 6h6M3 21V12l9-4 9 4v9H3M10 21v-6h4v6','M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z','M5 11l6-6a5.66 5.66 0 0 1 8 8l-6 6a5.66 5.66 0 0 1-8-8ZM8 8l8 8','M12 2l9 4v6q-1 7-9 10Q4 19 3 12V6ZM8 12l3 3 5-6','M5 15V6q0-3 3-3h8q3 0 3 3v9q0 3-3 3H8q-3 0-3-3ZM5 11h14M8 18l-3 3m11-3 3 3M9 14v.5m6-.5v.5','M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0','M9 5l7 7-7 7','M7 7h13v14H7ZM4 17H3V3h12v1','M6 3h3l2 5-3 2q2 4 6 6l2-3 5 2v3q0 4-5 3Q5 18 3 7q-1-4 3-4Z','M5 19 19 5M7 5h12v12'];
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>',colors=['#006858','#ca4558','#147d71','#3557b2','#8554aa','#1678ed'];
+const places=[
+[0,'Suyudong Catholic Church','수유동성당','삼각산로 165','165 Samgaksan-ro',37.64245716,127.0220147,'02-999-9701'],
+[1,'Daehan Hospital','대한병원','도봉로 301','301 Dobong-ro',37.6354747,127.0226914,'02-903-3231'],
+[1,'Seoul Hyundai Hospital','서울현대병원','도봉로 374','374 Dobong-ro',37.6402555,127.0285199,'02-994-1156'],
+[2,'Songdo Pharmacy','송도약국','도봉로 343','343 Dobong-ro',37.638526,127.025789,'02-908-4270'],
+[2,'Lala Onnuri Pharmacy','라라온누리약국','도봉로 295','295 Dobong-ro',37.6349587,127.0229467,''],
+[3,'Suyu 3 Police Box','수유3파출소','한천로150길 76','76 Hancheon-ro 150-gil',37.6443351,127.0266087,'02-944-4805'],
+[3,'Suyu 2 Police Box','수유2파출소','삼각산로 115','115 Samgaksan-ro',37.640932,127.0171276,'02-944-4804'],
+[4,'Suyu Station · Line 4','수유역 · 4호선','도봉로 지하 338','338 Dobong-ro',37.63773,127.02537,'']];
+</script>
+<script>
+let kr=false,category=-1,chosen=-1,user=null,map,markers=[],ready=false,notice='',gpsRequest=0;
+const t=(e,k)=>kr?k:e,cat=i=>t(['Church','Hospital','Pharmacy','Police','Metro'][i]||'All',['성당','병원','약국','경찰','지하철'][i]||'전체'),nameOf=p=>p[kr?2:1],coord=p=>[p[6],p[5]],church=coord(places[0]),dialog=$('dialog');
+function distance(p){let [x,y]=user||church;let r=Math.PI/180;return 12742000*Math.asin(Math.sqrt(Math.sin((p[5]-y)*r/2)**2+Math.cos(y*r)*Math.cos(p[5]*r)*Math.sin((p[6]-x)*r/2)**2))}
+function dist(p){let n=distance(p);return !user&&p===places[0]?t('Start','기준점'):n<1000?Math.round(n)+' m':(n/1000).toFixed(1)+' km'}
+const badge=i=>'<div class="ico" style="--c:'+colors[i]+'">'+icon(i)+'</div>';
+let savedListTop=0, savedChipsLeft=0, currentIds=[];
+function show(i){
+  if(chosen<0 && !layout.classList.contains('folded')){
+    savedListTop=$('#list').scrollTop;
+    savedChipsLeft=$('.chips').scrollLeft;
+  }
+  chosen=i;
+  layout.classList.add('instant');
+  foldPanel(false);
+  render();
+  $('#placeDetail').scrollTop=0;
+  $('#backList').focus({preventScroll:true});
+  if(ready){
+    map.stop();
+    map.resize();
+    revealPin(map,coord(places[i]));
+  }
+  requestAnimationFrame(()=>layout.classList.remove('instant'));
+}
+function revealPin(view,point){
+  const {x,y}=view.project(point);
+  const {clientWidth:w,clientHeight:h}=view.getContainer();
+  if(x>=0 && x<w && y>=0 && y<h)return;
+  view.panTo(point,{duration:300});
+}
+function backToList(){
+  const previous=chosen;
+  chosen=-1;
+  render();
+  $('#list').scrollTop=savedListTop;
+  $('.chips').scrollLeft=savedChipsLeft;
+  (document.querySelector('[data-p="'+previous+'"]')||$('#search')).focus({preventScroll:true});
+}
+$('#backList').onclick=backToList;
+$('#placeView').onkeydown=e=>{if(e.key==='Escape')backToList()};
+function renderPlace(i){
+$('#browse').hidden=i>=0;
+$('#placeView').hidden=i<0;
+if(i<0)return;
+$('#backList span').textContent=t('Back to list','목록으로');
+let p=places[i],k=p[0],addr='서울특별시 강북구 '+p[3],query=encodeURIComponent(p[2].split(' ·')[0]+' '+addr);
+$('#placeDetail').innerHTML='<div class="row">'+badge(k)+cat(k)+' · '+dist(p)+'</div><h2 id="placeName">'+nameOf(p)+'</h2>'+p[kr?1:2]+'<p class="address"><button id="copy" aria-label="'+t('Copy Korean address','한글 주소 복사')+'">'+icon(7)+'</button>'+addr+'<small>'+p[4]+', Gangbuk-gu, Seoul</small></p>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+p[7]+'</a>':'')+'<div class="actions"><a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">'+t('Google Maps','구글 지도')+icon(9)+'</a>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+icon(8)+t('Call','전화')+'</a>':'')+'</div><small>'+t('Approximate pin · Straight-line distance.','위치는 근사치이며 거리는 직선거리예요.')+([1,2].includes(k)?t(' Call ahead to check availability.',' 방문 전에 운영 여부를 확인하세요.'):'')+'</small>';
+$('#copy').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(addr);b.textContent='✓'}catch{prompt(t('Copy address','주소 복사'),addr)}};
+}
+$('#close').onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().top>e.clientY)dialog.close()};
+$('#info').onclick=()=>{$('#detail').innerHTML='<h2>'+t('About this guide','지도 안내')+'</h2><p>'+t('A small selection near Suyudong Catholic Church. Names in English are guide translations. Pins may indicate a building, not its entrance. Hours and availability are not live.','수유동성당 주변 일부 시설을 선별했어요. 영문명은 안내용 번역이며 좌표는 출입구와 다를 수 있어요. 실시간 운영 정보는 제공하지 않아요.')+'</p><p>'+t('Distance is calculated on your device. Google Maps opens separately.','거리 계산은 기기에서 처리해요. 구글 지도는 별도로 열려요.')+'</p>'+sources.map(([a,b])=>'<p><a target="_blank" rel="noopener" href="'+b+'">'+a+' ↗</a></p>').join('');dialog.showModal()};
+const sources=[['강북구 보건소 · Hospitals','https://www.gangbuk.go.kr/health/main/contents.do?menuNo=400176'],['강북경찰서 · Police','https://www.smpa.go.kr/user/nd26862.do'],['경찰청 · Police locations','https://www.data.go.kr/data/15077036/fileData.do'],['약국 인허가 자료 · Songdo','https://ffy.purpleo.co.kr/view/1520'],['건강보험심사평가원 자료 · Lala Onnuri','https://amt.purpleo.kr/article/23776'],['한국철도도감 · Suyu Station','https://k-raildex.com/stations/stn-suyu/'],['한국천주교주소록 · Parish','https://maria.catholic.or.kr/web/addr/catholicInfo.asp?code=201000157&gubun=4'],['도로명주소 좌표 · Findby','https://findby.co.kr/'],['© OpenStreetMap contributors','https://www.openstreetmap.org/copyright'],['OpenFreeMap · OpenMapTiles','https://openfreemap.org/']];
+function status(){ $('#state').textContent=notice||(ready?'':t('Location overview · No street layer','위치 개요 · 도로 지도 미표시'))}
+function fit(){if(ready){map.fitBounds([[127.016,37.634],[127.0296,37.645]],{padding:{top:67,left:28,right:28,bottom:72},duration:0,maxZoom:16})}}
+function draw(ids){currentIds=ids;markers.forEach(m=>m.remove());markers=[];$('#plot').replaceChildren();let used=[];
+for(let i of [...new Set([0,...ids,...(chosen>=0?[chosen]:[]),...(user?[-1]:[])])]){
+let p=places[i],c=i<0?user:coord(p),k=i<0?5:p[0],b=document.createElement('button');b.className='pin'+(i===0?' wide':'')+(i>=0&&chosen===i?' active':'');b.style.setProperty('--c',colors[k]);b.title=i<0?t('My location','내 위치'):nameOf(p);b.setAttribute('aria-label',b.title);b.innerHTML=icon(k)+(i===0&&chosen!==i?'<span>'+ (i===0?t('Suyu Church','수유동성당'):cat(k))+'</span>':'');b.onclick=()=>i<0?fit():show(i);
+if(ready){if(i<0||i!==chosen)b.style.width=b.style.height='clamp(22px, 4vh, 36px)';markers.push(new maplibregl.Marker({element:b,offset:[0,i>=0&&i===chosen?-24:0]}).setLngLat(c).addTo(map))}
+else{let a=$('#plot'),w=a.clientWidth,h=a.clientHeight,x=w*(.12+.76*(c[0]-127.0171)/.01145),y=94+(h-174)*(37.64434-c[1])/.0094;if(i<0&&(x<0||x>w||y<0||y>h))continue;
+const origin=x;
+for(const offset of [0,41,-41,82,-82,123,-123]){
+  const candidate=origin+offset;
+  if(candidate>=20 && candidate<=w-20 && used.every(([u,v])=>Math.hypot(u-candidate,v-y)>=36)){
+    x=candidate;break;
+  }
+}
+used.push([x,y]);b.style.left=x+'px';b.style.top=y+'px';a.append(b)}
+}}
+const togglePanel=$('#togglePanel'), layout=$('main');
+function panelLabel(){
+  const folded=layout.classList.contains('folded');
+  togglePanel.setAttribute('aria-expanded',String(!folded));
+  togglePanel.querySelector('span').textContent=folded?t('List','목록'):t('Expand map','지도 넓게 보기');
+}
+function foldPanel(folded){
+  if(folded && chosen<0){
+    savedListTop=$('#list').scrollTop;
+    savedChipsLeft=$('.chips').scrollLeft;
+  }
+  layout.classList.toggle('folded',folded);
+  if(!folded && chosen<0){
+    $('#list').scrollTop=savedListTop;
+    $('.chips').scrollLeft=savedChipsLeft;
+  }
+  panelLabel();
+}
+let swipeStart=null, swiped=false;
+togglePanel.onpointerdown=e=>{
+  if(!e.isPrimary || e.button!==0)return;
+  swiped=false;
+  swipeStart=e.clientY;
+  togglePanel.setPointerCapture(e.pointerId);
+};
+togglePanel.onpointercancel=()=>{swipeStart=null};
+togglePanel.onpointerup=e=>{
+  if(!e.isPrimary || swipeStart===null)return;
+  const dy=e.clientY-swipeStart;
+  swipeStart=null;
+  if(Math.abs(dy)>25){swiped=true;foldPanel(dy>0)}
+};
+togglePanel.onclick=e=>{
+  if(!swiped || e.detail===0)foldPanel(!layout.classList.contains('folded'));
+  swiped=false;
+};
+new ResizeObserver(()=>{if(map)map.resize();if(!ready)draw(currentIds)}).observe($('#area'));
+function render(){panelLabel();document.documentElement.lang=kr?'ko':'en';$('#en').className=kr?'':'on';$('#ko').className=kr?'on':'';$('#search').placeholder=t('Find a place in Suyu','시설명이나 주소 검색');$('h1').textContent=t('Nearby essentials','주변 필수 시설');$('#home').innerHTML=icon(0)+t('Suyu Church','수유동성당');$('#gps').innerHTML=icon(5)+t('My location','내 위치');$('#home').className=user?'':'on';$('#gps').className=user?'on':'';$('#foot').textContent=t('Suyu-dong · Seoul','서울 강북구 수유동');$('#info').textContent=t('Guide & sources','안내 및 출처');
+$('.chips').innerHTML=[-1,1,2,3,4,0].map(i=>'<button aria-pressed="'+(category===i)+'" class="'+(category===i?'on':'')+'" data-id="'+i+'">'+(i<0?'':icon(i))+cat(i)+'</button>').join('');
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{category=+b.dataset.id;$('#search').value='';chosen=-1;render();$('#list').scrollTop=0;$('.chips .on').scrollIntoView({block:'nearest',inline:'nearest'})});
+let q=$('#search').value.toLowerCase().trim(),ids=places.map((p,i)=>i).filter(i=>(category<0||places[i][0]===category)&&(places[i].slice(1,5).join(' ')+' '+cat(places[i][0])).toLowerCase().includes(q)).sort((i,j)=>distance(places[i])-distance(places[j]));
+$('#meta').textContent=ids.length+t(' places · Straight-line distance from ','곳 · 직선거리 기준 · ')+(user?t('my location','현재 위치'):t('church','성당 정문'));
+$('#list').innerHTML=ids.map(i=>{let p=places[i];return '<button data-p="'+i+'" class="place '+(i===chosen?'selected':'')+'">'+badge(p[0])+'<span><b>'+nameOf(p)+'</b><small>'+p[kr?1:2]+'</small></span><span class="push distance">'+dist(p)+'</span>'+icon(6)+'</button>'}).join('')||'<div class="empty">'+t('No matches in this guide. Try another name or select All.','일치하는 시설이 없어요. 전체 탭이나 다른 이름으로 검색해 보세요.')+'</div>';
+document.querySelectorAll('.place').forEach(b=>b.onclick=()=>show(+b.dataset.p));renderPlace(chosen);draw(ids);status()}
+$('#search').oninput=()=>{chosen=-1;render();$('#list').scrollTop=0};$('#home').onclick=()=>{gpsRequest++;user=null;category=chosen=-1;notice='';$('#search').value='';render();fit();$('#list').scrollTop=0};
+$('#gps').onclick=()=>{let n=++gpsRequest;notice=t('Locating…','위치 확인 중…');status();function fail(){if(n!==gpsRequest)return;user=null;notice=t('Location unavailable · Using church','위치 확인 불가 · 성당 기준');render();fit()}
+if(!navigator.geolocation)return fail();navigator.geolocation.getCurrentPosition(({coords:c})=>{if(n!==gpsRequest)return;user=[c.longitude,c.latitude];notice=distance(places[0])>2000?t('Outside Suyu · Showing local places only','안내 범위 밖 · 수유동 시설만 표시'):'';render();fit();$('#list').scrollTop=0},fail,{timeout:8000})};
+function language(k){kr=k;notice='';render();if(ready)labels()}
+$('#ko').onclick=()=>language(true);$('#en').onclick=()=>language(false);
+function labels(){for(let l of map.getStyle().layers){if(l.type==='symbol'&&l.layout?.['text-field']&&JSON.stringify(l.layout['text-field']).includes('name')){try{map.setLayoutProperty(l.id,'text-field',['coalesce',['get',kr?'name:ko':'name:en'],['get',kr?'name':'name_en'],['get','name']])}catch{}}}}
+render();
+function startMap(){try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:church,zoom:14,attributionControl:true});map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');map.on('load',()=>{ready=true;$('#plot').hidden=true;labels();if(chosen<0)fit();else revealPin(map,coord(places[chosen]));render()})}catch{status()}}
+</script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+<script async src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" onload="startMap()"></script></html>
