@@ -47,38 +47,222 @@ main.instant{transition:none}
 #area .pin.active svg{position:relative;color:white}
 #area .pin.active:focus-visible{outline:3px solid #072a41}
 #plot .pin.active{transform:translate(-50%,calc(-50% - 24px))}
+#loading{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;background:white;z-index:100}
+#loading button{padding:12px;color:white;background:#006858;border-radius:12px}
+@media(max-width:760px){.chips{flex-wrap:wrap;gap:5px}.chips button{padding:7px 9px;font-size:12px}}
+@media(max-width:760px) and (max-height:730px){.chips{flex-wrap:nowrap;overflow-x:auto}}
+#browse [hidden]{display:none}
+#browse .intro{padding:16px 16px 12px}
+#browse h1{display:block;font-size:21px;margin:0 0 14px;letter-spacing:-.5px}
+#allCategories{color:#006858;font-weight:600;min-height:42px;margin:-8px 0 6px;gap:7px}
+#browse .chips{margin:0;padding:1px 16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;overflow:auto;align-content:start}
+#browse .chips[hidden],#browse h1[hidden]{display:none}
+#browse .chips button{min-width:0;justify-content:flex-start;gap:10px;padding:10px 9px;border-radius:14px;border-color:#dfe9e7;font-size:14px;text-align:left;line-height:1.23}
+#browse .chips button:hover{background:#f0f8f5;border-color:#88bdb0}
+#browse .chips button:focus-visible{outline:2px solid #006858;outline-offset:-2px}
+#browse .chips .ico{width:36px;height:36px;border-radius:11px}
+#browse .chips svg{width:21px;height:21px}
+#browse footer{margin-top:auto}
+@media(max-width:760px){#browse .intro{padding:14px 15px 10px}#browse h1{margin-bottom:10px;font-size:19px}#browse .chips{gap:8px;padding:0 15px 12px}#browse .chips button{padding:7px;gap:8px;font-size:13px}#browse .chips .ico{width:32px;height:32px}}
+@media(max-width:360px){#browse .chips button{font-size:12px;gap:5px;overflow-wrap:anywhere}}
+/* Keep map controls above markers, including the active pin. */
+#area{isolation:isolate}
+#map,#plot{isolation:isolate;z-index:0}
+#area .tools{z-index:20}
+#state{pointer-events:none;z-index:1}
+#area .pin:not(.active){
+  width:var(--pin-size,26px);height:var(--pin-size,26px);
+  border-width:var(--pin-border,2px);
+}
+#area .pin:not(.active) svg{width:65%;height:65%;pointer-events:none}
+#area .pin:not(.active) span{top:calc(100% + 5px);pointer-events:none}
+#area .pin:not(.active)::after{content:"";position:absolute;inset:50% auto auto 50%;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%}
+#area .pin.active svg{width:21px;height:21px}
+#map.dots .pin:not(.active) svg,#map.compact .pin:not(.active) span{display:none}
+#map.dots .pin:not(.active){box-shadow:0 1px 3px #102e3850}
+#morePlaces{display:block;margin:12px auto 18px;padding:12px 20px;border-radius:24px;background:#e7f4ef;color:#006858;font-weight:600}
+#redo{position:absolute;top:68px;left:50%;transform:translateX(-50%);z-index:19;display:flex;align-items:center;gap:6px;padding:10px 15px;border-radius:30px;background:#006858;color:white;box-shadow:0 2px 9px #0d312d38;font-size:13px;font-weight:bold;white-space:nowrap;border:1px solid #fff9}
+#redo[hidden]{display:none}
+#redo svg{width:16px;height:16px}
+#redo:disabled{opacity:.86}
+#plot{touch-action:none;cursor:grab}
+#plot:active{cursor:grabbing}
+@media(max-width:760px){#redo{top:54px}}
 </style>
 <header><div class="mark"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM12 6v8m-3-5h6"/></svg></div><strong>Suyu Guide</strong><small>WYD 2027 · Seoul</small><div class="lang push"><button id="en">EN</button><button id="ko">한국어</button></div></header>
-<main><aside><button id="togglePanel" aria-controls="facilities" aria-expanded="true"><svg class="listIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg><svg class="arrowIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span></span></button><div id="facilities"><div id="browse"><div class="intro"><h1></h1><label class="row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search"></label><div class="chips"></div></div><div id="meta"></div><div id="list"></div><footer class="row"><span id="foot"></span><button class="push" id="info"></button></footer></div>
+<div id="loading" role="status">Loading places… · 시설 정보 불러오는 중</div><main class="folded"><aside><button id="togglePanel" aria-controls="facilities" aria-expanded="false"><svg class="listIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg><svg class="arrowIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span></span></button><div id="facilities"><div id="browse"><div class="intro"><button id="allCategories" class="row" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button><h1></h1><label class="row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search"></label></div><div class="chips"></div><div id="meta"></div><div id="list"></div><footer class="row"><span id="foot"></span><button class="push" id="info"></button></footer></div>
 <section id="placeView" hidden aria-labelledby="placeName">
 <button class="row" id="backList"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button>
 <div id="placeDetail"></div></section></div></aside>
-<section id="area"><div id="map"></div><div id="plot"></div><div class="tools"><button id="home"></button><button id="gps"></button></div><div id="state" role="status"></div></section></main>
+<section id="area"><div id="map"></div><div id="plot"></div><div class="tools"><button id="home"></button><button id="gps"></button></div><button id="redo" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg><span></span></button><div id="state" role="status"></div></section></main>
 <dialog><button id="close" aria-label="Close">×</button><div id="detail"></div></dialog>
 <script>
 const $=s=>document.querySelector(s),paths=['M12 3v7M9 6h6M3 21V12l9-4 9 4v9H3M10 21v-6h4v6','M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z','M5 11l6-6a5.66 5.66 0 0 1 8 8l-6 6a5.66 5.66 0 0 1-8-8ZM8 8l8 8','M12 2l9 4v6q-1 7-9 10Q4 19 3 12V6ZM8 12l3 3 5-6','M5 15V6q0-3 3-3h8q3 0 3 3v9q0 3-3 3H8q-3 0-3-3ZM5 11h14M8 18l-3 3m11-3 3 3M9 14v.5m6-.5v.5','M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0','M9 5l7 7-7 7','M7 7h13v14H7ZM4 17H3V3h12v1','M6 3h3l2 5-3 2q2 4 6 6l2-3 5 2v3q0 4-5 3Q5 18 3 7q-1-4 3-4Z','M5 19 19 5M7 5h12v12'];
-const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>',colors=['#006858','#ca4558','#147d71','#3557b2','#8554aa','#1678ed'];
-const places=[
-[0,'Suyudong Catholic Church','수유동성당','삼각산로 165','165 Samgaksan-ro',37.64245716,127.0220147,'02-999-9701'],
-[1,'Daehan Hospital','대한병원','도봉로 301','301 Dobong-ro',37.6354747,127.0226914,'02-903-3231'],
-[1,'Seoul Hyundai Hospital','서울현대병원','도봉로 374','374 Dobong-ro',37.6402555,127.0285199,'02-994-1156'],
-[2,'Songdo Pharmacy','송도약국','도봉로 343','343 Dobong-ro',37.638526,127.025789,'02-908-4270'],
-[2,'Lala Onnuri Pharmacy','라라온누리약국','도봉로 295','295 Dobong-ro',37.6349587,127.0229467,''],
-[3,'Suyu 3 Police Box','수유3파출소','한천로150길 76','76 Hancheon-ro 150-gil',37.6443351,127.0266087,'02-944-4805'],
-[3,'Suyu 2 Police Box','수유2파출소','삼각산로 115','115 Samgaksan-ro',37.640932,127.0171276,'02-944-4804'],
-[4,'Suyu Station · Line 4','수유역 · 4호선','도봉로 지하 338','338 Dobong-ro',37.63773,127.02537,'']];
-</script>
-<script>
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>',colors=['#006858','#ca4558','#147d71','#3557b2','#8554aa','#ab6428','#006aa4','#1678ed'];
+paths.push('M2 9l10-6 10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M3 21h18','M3 10l2-6h14l2 6q-2 5-6 1-3 4-6 0-4 4-6-1Zm1 3v8h16v-8M9 21v-6h6v6');
+const categories=['church','hospital','pharmacy','police','metro','public_office','convenience_store'];
+function readPlaces(data){
+ if(data.type!=='FeatureCollection'||data.schemaVersion!==1)throw Error('Invalid dataset');
+ const features=data.features.slice();
+ const origin=features.findIndex(f=>f.id===data.referenceId);
+ if(origin<0 || new Set(features.map(f=>f.id)).size!==features.length)throw Error('Invalid IDs');
+ features.unshift(features.splice(origin,1)[0]);
+ return features.map(({properties:p,geometry:g})=>{
+   const [lon,lat]=g.coordinates, k=categories.indexOf(p.category);
+   if(k<0||g.type!=='Point'||!Number.isFinite(lon)||!Number.isFinite(lat)||Math.abs(lon)>180||Math.abs(lat)>90)throw Error('Invalid location');
+   const fields=[p.name.en,p.name.ko,p.address.ko,p.address.en];
+   if(!fields.every(v=>typeof v==='string' && v.trim() && !/[<>]/.test(v)) || (p.phone && !/^[0-9-]+$/.test(p.phone)))throw Error('Invalid fields');
+   return [k,...fields,lat,lon,p.phone||'',p.sourceUrl];
+ });
+}
+async function loadGuide(){
+ try{
+   const response=await fetch('./data/manifest.json');
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const manifest=await response.json();
+   initGuide(readPlaces(manifest),manifest);
+   $('#loading').remove();
+ }catch(e){
+   $('#loading').innerHTML='Unable to load places · 시설 정보를 불러오지 못했어요. <button onclick="location.reload()">Retry / 재시도</button>';
+   console.error(e);
+ }
+}
+function initGuide(places,manifest){
+
+
 let kr=false,category=-1,chosen=-1,user=null,map,markers=[],ready=false,notice='',gpsRequest=0;
-const t=(e,k)=>kr?k:e,cat=i=>t(['Church','Hospital','Pharmacy','Police','Metro'][i]||'All',['성당','병원','약국','경찰','지하철'][i]||'전체'),nameOf=p=>p[kr?2:1],coord=p=>[p[6],p[5]],church=coord(places[0]),dialog=$('dialog');
+const t=(e,k)=>kr?k:e,cat=i=>t(['Church','Hospital','Pharmacy','Police','Metro','Public offices','Convenience stores'][i]||'All',['성당','병원','약국','경찰','지하철','공공기관','편의점'][i]||'전체'),nameOf=p=>p[kr?2:1],coord=p=>[p[6],p[5]],church=coord(places[0]),dialog=$('dialog');
 function distance(p){let [x,y]=user||church;let r=Math.PI/180;return 12742000*Math.asin(Math.sqrt(Math.sin((p[5]-y)*r/2)**2+Math.cos(y*r)*Math.cos(p[5]*r)*Math.sin((p[6]-x)*r/2)**2))}
 function dist(p){let n=distance(p);return !user&&p===places[0]?t('Start','기준점'):n<1000?Math.round(n)+' m':(n/1000).toFixed(1)+' km'}
-const badge=i=>'<div class="ico" style="--c:'+colors[i]+'">'+icon(i)+'</div>';
-let savedListTop=0, savedChipsLeft=0, currentIds=[];
+const badge=i=>'<div class="ico" style="--c:'+colors[i]+'">'+icon(i>=5?i+5:i)+'</div>';
+const batchSize=30;
+let resultLimit=batchSize;
+const cache=new Map(), redo=$('#redo');
+let scope=[], pending=false, failed=false, requestId=0, lastView=null;
+const overview={x:127.0228,y:37.63964,zoom:1};
+function overviewRect(){
+  const el=$('#plot'), width=el.clientWidth,height=el.clientHeight;
+  const dx=.0077/overview.zoom,dy=.0048/overview.zoom;
+  const sx=width/(2*dx),sy=Math.max(1,height-174)/(2*dy);
+  const cy=height/2+7;
+  return {box:[overview.x-dx,overview.y-(height-cy)/sy,overview.x+dx,overview.y+cy/sy],sx,sy};
+}
+function viewBox(){
+  if(!ready)return overviewRect().box;
+  const b=map.getBounds();
+  return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
+}
+function overlaps([w,s,e,n],[l,b,r,t]){
+  return l<=e && r>=w && b<=n && t>=s;
+}
+function visible([x,y],box){
+  if(!ready)return overlaps(box,[x,y,x,y]);
+  const pt=map.project([x,y]), el=map.getContainer();
+  return pt.x>=0 && pt.x<el.clientWidth && pt.y>=0 && pt.y<el.clientHeight;
+}
+function updateRedo(){
+  const changed=lastView && viewBox().some((v,i)=>Math.abs(v-lastView[i])>1e-7);
+  redo.hidden=atMenu()||!(changed||failed||pending);
+  redo.disabled=pending;
+  const meta=$('#meta');
+  if(meta.dataset.summary)meta.textContent=(failed?t('Search failed · ','검색 실패 · '):redo.hidden?t('This area · ','현재 영역 · '):t('Last search · ','이전 검색 · '))+meta.dataset.summary;
+  $('#redo span').textContent=pending?t('Searching…','검색 중…'):failed?t('Retry search','다시 시도'):t('Search this area','이 지역에서 다시 검색');
+}
+function fetchTile(file){
+  if(!/^[0-9a-f]{16}\.geojson$/.test(file))throw Error('Invalid tile');
+  if(!cache.has(file)){
+    const task=fetch('./data/tiles/'+file).then(async res=>{
+      if(!res.ok)throw Error('HTTP '+res.status);
+      const tile=await res.json();
+      if(tile.type!=='FeatureCollection')throw Error('Invalid tile');
+      return readPlaces({...manifest,features:[...manifest.features,...tile.features]}).slice(1);
+    }).catch(e=>{cache.delete(file);throw e});
+    cache.set(file,task);
+  }
+  return cache.get(file);
+}
+async function searchArea(){
+  const ticket=++requestId;
+  failed=false;
+  if(atMenu()){
+    pending=false;lastView=null;scope=[];render();return;
+  }
+  pending=true;
+  const box=viewBox();
+  const tiles=manifest.tiles.filter(tile=>overlaps(box,tile.bbox)&&
+    (category<0||tile.categories.includes(categories[category])));
+  render();
+  try{
+    const groups=await Promise.all(tiles.map(tile=>fetchTile(tile.file)));
+    if(ticket!==requestId)return;
+    // If the camera moved while loading, keep the previous search and offer a retry.
+    if(viewBox().some((v,i)=>Math.abs(v-box[i])>1e-7)){
+      pending=false;lastView=box;failed=true;render();return;
+    }
+    places=[places[0],...groups.flat()];
+    scope=places.map((_,i)=>i).filter(i=>visible(coord(places[i]),box));
+    lastView=box;
+    chosen=-1;
+    resultLimit=batchSize;savedListTop=0;
+  }catch(error){
+    if(ticket!==requestId)return;
+    failed=true;console.error(error);
+  }
+  pending=false;render();$('#list').scrollTop=0;
+}
+redo.onclick=()=>{chosen=-1;searchArea()};
+function matchingPlaces(query){
+  const ids=scope.filter(i=>(category<0||places[i][0]===category)&&
+    (!query||(places[i].slice(1,5).join(' ')+' '+cat(places[i][0])).toLowerCase().includes(query)));
+  const distances=new Map(ids.map(i=>[i,distance(places[i])]));
+  return ids.sort((a,b)=>distances.get(a)-distances.get(b));
+}
+function refreshQuery(){
+  chosen=-1;resultLimit=batchSize;savedListTop=0;
+  if(atMenu()||!lastView||failed||viewBox().some((v,i)=>Math.abs(v-lastView[i])>1e-7))searchArea();
+  else render();
+  $('#list').scrollTop=0;
+}
+const plot=$('#plot');
+let drag=null;
+plot.onpointerdown=e=>{
+  if(e.target!==plot||!e.isPrimary)return;
+  plot.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,startX:overview.x,startY:overview.y,...overviewRect()};
+};
+plot.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return;
+  overview.x=drag.startX-(e.clientX-drag.x)/drag.sx;
+  overview.y=drag.startY+(e.clientY-drag.y)/drag.sy;
+  draw(currentIds);
+};
+plot.onpointerup=plot.onpointercancel=()=>{drag=null;updateRedo()};
+plot.addEventListener('wheel',e=>{
+  if(ready)return;
+  e.preventDefault();
+  overview.zoom=Math.min(16,Math.max(.5,overview.zoom*Math.exp(-e.deltaY*.001)));
+  draw(currentIds);updateRedo();
+},{passive:false});
+function pinSize(zoom){
+  return Math.min(36,Math.max(8,Math.round(20*Math.pow(2,(zoom-14)*0.55))));
+}
+let lastSize=0;
+function syncPinSize(){
+  const size=pinSize(map.getZoom());
+  if(size===lastSize)return;
+  lastSize=size;
+  const root=$('#map');
+  root.style.setProperty('--pin-size',size+'px');
+  root.style.setProperty('--pin-border',size<17?'1px':'2px');
+  root.classList.toggle('dots',size<17);
+  root.classList.toggle('compact',size<24);
+}
+let savedListTop=0, savedGridTop=0, currentIds=[];
 function show(i){
+  if(pending){requestId++;pending=false;failed=true;}
   if(chosen<0 && !layout.classList.contains('folded')){
     savedListTop=$('#list').scrollTop;
-    savedChipsLeft=$('.chips').scrollLeft;
+    savedGridTop=$('.chips').scrollTop;
   }
   chosen=i;
   layout.classList.add('instant');
@@ -96,7 +280,13 @@ function show(i){
 function revealPin(view,point){
   const {x,y}=view.project(point);
   const {clientWidth:w,clientHeight:h}=view.getContainer();
-  if(x>=0 && x<w && y>=0 && y<h)return;
+  const box=view.getContainer().getBoundingClientRect();
+  const covered=[...document.querySelectorAll('.tools button')].some(button=>{
+    const r=button.getBoundingClientRect();
+    return x+box.left+18>r.left && x+box.left-18<r.right &&
+      y+box.top>r.top && y+box.top-42<r.bottom;
+  });
+  if(!covered && x>=0 && x<w && y>=0 && y<h)return;
   view.panTo(point,{duration:300});
 }
 function backToList(){
@@ -104,8 +294,8 @@ function backToList(){
   chosen=-1;
   render();
   $('#list').scrollTop=savedListTop;
-  $('.chips').scrollLeft=savedChipsLeft;
-  (document.querySelector('[data-p="'+previous+'"]')||$('#search')).focus({preventScroll:true});
+  $('.chips').scrollTop=savedGridTop;
+  (document.querySelector('[data-p="'+previous+'"]')||(atMenu()?$('.chips button'):null)||$('#search')).focus({preventScroll:true});
 }
 $('#backList').onclick=backToList;
 $('#placeView').onkeydown=e=>{if(e.key==='Escape')backToList()};
@@ -113,21 +303,26 @@ function renderPlace(i){
 $('#browse').hidden=i>=0;
 $('#placeView').hidden=i<0;
 if(i<0)return;
-$('#backList span').textContent=t('Back to list','목록으로');
-let p=places[i],k=p[0],addr='서울특별시 강북구 '+p[3],query=encodeURIComponent(p[2].split(' ·')[0]+' '+addr);
-$('#placeDetail').innerHTML='<div class="row">'+badge(k)+cat(k)+' · '+dist(p)+'</div><h2 id="placeName">'+nameOf(p)+'</h2>'+p[kr?1:2]+'<p class="address"><button id="copy" aria-label="'+t('Copy Korean address','한글 주소 복사')+'">'+icon(7)+'</button>'+addr+'<small>'+p[4]+', Gangbuk-gu, Seoul</small></p>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+p[7]+'</a>':'')+'<div class="actions"><a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">'+t('Google Maps','구글 지도')+icon(9)+'</a>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+icon(8)+t('Call','전화')+'</a>':'')+'</div><small>'+t('Approximate pin · Straight-line distance.','위치는 근사치이며 거리는 직선거리예요.')+([1,2].includes(k)?t(' Call ahead to check availability.',' 방문 전에 운영 여부를 확인하세요.'):'')+'</small>';
+$('#backList span').textContent=atMenu()?t('Categories','분류로'):t('Back to list','목록으로');
+let p=places[i],k=p[0],addr=p[3],query=encodeURIComponent(p[2].split(' ·')[0]+' '+addr);
+$('#placeDetail').innerHTML='<div class="row">'+badge(k)+cat(k)+' · '+dist(p)+'</div><h2 id="placeName">'+nameOf(p)+'</h2>'+p[kr?1:2]+'<p class="address"><button id="copy" aria-label="'+t('Copy Korean address','한글 주소 복사')+'">'+icon(7)+'</button>'+addr+'<small>'+p[4]+'</small></p>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+p[7]+'</a>':'')+'<div class="actions"><a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">'+t('Google Maps','구글 지도')+icon(9)+'</a>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+icon(8)+t('Call','전화')+'</a>':'')+'</div><small>'+t('Approximate pin · Straight-line distance.','위치는 근사치이며 거리는 직선거리예요.')+([1,2].includes(k)?t(' Call ahead to check availability.',' 방문 전에 운영 여부를 확인하세요.'):'')+'</small>';
+if(/^https:\/\//.test(p[8])){
+ const link=document.createElement('a');
+ link.href=p[8];link.target='_blank';link.rel='noopener';link.textContent=t('Source ↗','정보 출처 ↗');
+ $('#placeDetail').append(link);
+}
 $('#copy').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(addr);b.textContent='✓'}catch{prompt(t('Copy address','주소 복사'),addr)}};
 }
 $('#close').onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().top>e.clientY)dialog.close()};
 $('#info').onclick=()=>{$('#detail').innerHTML='<h2>'+t('About this guide','지도 안내')+'</h2><p>'+t('A small selection near Suyudong Catholic Church. Names in English are guide translations. Pins may indicate a building, not its entrance. Hours and availability are not live.','수유동성당 주변 일부 시설을 선별했어요. 영문명은 안내용 번역이며 좌표는 출입구와 다를 수 있어요. 실시간 운영 정보는 제공하지 않아요.')+'</p><p>'+t('Distance is calculated on your device. Google Maps opens separately.','거리 계산은 기기에서 처리해요. 구글 지도는 별도로 열려요.')+'</p>'+sources.map(([a,b])=>'<p><a target="_blank" rel="noopener" href="'+b+'">'+a+' ↗</a></p>').join('');dialog.showModal()};
 const sources=[['강북구 보건소 · Hospitals','https://www.gangbuk.go.kr/health/main/contents.do?menuNo=400176'],['강북경찰서 · Police','https://www.smpa.go.kr/user/nd26862.do'],['경찰청 · Police locations','https://www.data.go.kr/data/15077036/fileData.do'],['약국 인허가 자료 · Songdo','https://ffy.purpleo.co.kr/view/1520'],['건강보험심사평가원 자료 · Lala Onnuri','https://amt.purpleo.kr/article/23776'],['한국철도도감 · Suyu Station','https://k-raildex.com/stations/stn-suyu/'],['한국천주교주소록 · Parish','https://maria.catholic.or.kr/web/addr/catholicInfo.asp?code=201000157&gubun=4'],['도로명주소 좌표 · Findby','https://findby.co.kr/'],['© OpenStreetMap contributors','https://www.openstreetmap.org/copyright'],['OpenFreeMap · OpenMapTiles','https://openfreemap.org/']];
 function status(){ $('#state').textContent=notice||(ready?'':t('Location overview · No street layer','위치 개요 · 도로 지도 미표시'))}
-function fit(){if(ready){map.fitBounds([[127.016,37.634],[127.0296,37.645]],{padding:{top:67,left:28,right:28,bottom:72},duration:0,maxZoom:16})}}
+function fit(){if(!ready){Object.assign(overview,{x:127.0228,y:37.63964,zoom:1});draw(currentIds);updateRedo()}if(ready){map.fitBounds([[127.016,37.634],[127.0296,37.645]],{padding:{top:67,left:28,right:28,bottom:72},duration:0,maxZoom:16})}}
 function draw(ids){currentIds=ids;markers.forEach(m=>m.remove());markers=[];$('#plot').replaceChildren();let used=[];
 for(let i of [...new Set([0,...ids,...(chosen>=0?[chosen]:[]),...(user?[-1]:[])])]){
-let p=places[i],c=i<0?user:coord(p),k=i<0?5:p[0],b=document.createElement('button');b.className='pin'+(i===0?' wide':'')+(i>=0&&chosen===i?' active':'');b.style.setProperty('--c',colors[k]);b.title=i<0?t('My location','내 위치'):nameOf(p);b.setAttribute('aria-label',b.title);b.innerHTML=icon(k)+(i===0&&chosen!==i?'<span>'+ (i===0?t('Suyu Church','수유동성당'):cat(k))+'</span>':'');b.onclick=()=>i<0?fit():show(i);
-if(ready){if(i<0||i!==chosen)b.style.width=b.style.height='clamp(22px, 4vh, 36px)';markers.push(new maplibregl.Marker({element:b,offset:[0,i>=0&&i===chosen?-24:0]}).setLngLat(c).addTo(map))}
-else{let a=$('#plot'),w=a.clientWidth,h=a.clientHeight,x=w*(.12+.76*(c[0]-127.0171)/.01145),y=94+(h-174)*(37.64434-c[1])/.0094;if(i<0&&(x<0||x>w||y<0||y>h))continue;
+let p=places[i],c=i<0?user:coord(p),k=i<0?7:p[0],b=document.createElement('button');b.className='pin'+(i===0?' wide':'')+(i>=0&&chosen===i?' active':'');b.style.setProperty('--c',colors[k]);b.title=i<0?t('My location','내 위치'):nameOf(p);b.setAttribute('aria-label',b.title);b.innerHTML=icon(k===7?5:k>=5?k+5:k)+(i===0&&chosen!==i?'<span>'+ (i===0?t('Suyu Church','수유동성당'):cat(k))+'</span>':'');b.onclick=()=>i<0?fit():show(i);
+if(ready){markers.push(new maplibregl.Marker({element:b,offset:[0,i>=0&&i===chosen?-24:0]}).setLngLat(c).addTo(map))}
+else{let a=$('#plot'),w=a.clientWidth,h=a.clientHeight,{box,sx,sy}=overviewRect(),x=(c[0]-box[0])*sx,y=(box[3]-c[1])*sy;if(x<0||x>w||y<0||y>h)continue;
 const origin=x;
 for(const offset of [0,41,-41,82,-82,123,-123]){
   const candidate=origin+offset;
@@ -141,17 +336,17 @@ const togglePanel=$('#togglePanel'), layout=$('main');
 function panelLabel(){
   const folded=layout.classList.contains('folded');
   togglePanel.setAttribute('aria-expanded',String(!folded));
-  togglePanel.querySelector('span').textContent=folded?t('List','목록'):t('Expand map','지도 넓게 보기');
+  togglePanel.querySelector('span').textContent=folded?(chosen>=0?t('Details','상세'):t('List','목록')):t('Expand map','지도 넓게 보기');
 }
 function foldPanel(folded){
   if(folded && chosen<0){
     savedListTop=$('#list').scrollTop;
-    savedChipsLeft=$('.chips').scrollLeft;
+    savedGridTop=$('.chips').scrollTop;
   }
   layout.classList.toggle('folded',folded);
   if(!folded && chosen<0){
     $('#list').scrollTop=savedListTop;
-    $('.chips').scrollLeft=savedChipsLeft;
+    $('.chips').scrollTop=savedGridTop;
   }
   panelLabel();
 }
@@ -173,22 +368,77 @@ togglePanel.onclick=e=>{
   if(!swiped || e.detail===0)foldPanel(!layout.classList.contains('folded'));
   swiped=false;
 };
-new ResizeObserver(()=>{if(map)map.resize();if(!ready)draw(currentIds)}).observe($('#area'));
-function render(){panelLabel();document.documentElement.lang=kr?'ko':'en';$('#en').className=kr?'':'on';$('#ko').className=kr?'on':'';$('#search').placeholder=t('Find a place in Suyu','시설명이나 주소 검색');$('h1').textContent=t('Nearby essentials','주변 필수 시설');$('#home').innerHTML=icon(0)+t('Suyu Church','수유동성당');$('#gps').innerHTML=icon(5)+t('My location','내 위치');$('#home').className=user?'':'on';$('#gps').className=user?'on':'';$('#foot').textContent=t('Suyu-dong · Seoul','서울 강북구 수유동');$('#info').textContent=t('Guide & sources','안내 및 출처');
-$('.chips').innerHTML=[-1,1,2,3,4,0].map(i=>'<button aria-pressed="'+(category===i)+'" class="'+(category===i?'on':'')+'" data-id="'+i+'">'+(i<0?'':icon(i))+cat(i)+'</button>').join('');
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{category=+b.dataset.id;$('#search').value='';chosen=-1;render();$('#list').scrollTop=0;$('.chips .on').scrollIntoView({block:'nearest',inline:'nearest'})});
-let q=$('#search').value.toLowerCase().trim(),ids=places.map((p,i)=>i).filter(i=>(category<0||places[i][0]===category)&&(places[i].slice(1,5).join(' ')+' '+cat(places[i][0])).toLowerCase().includes(q)).sort((i,j)=>distance(places[i])-distance(places[j]));
-$('#meta').textContent=ids.length+t(' places · Straight-line distance from ','곳 · 직선거리 기준 · ')+(user?t('my location','현재 위치'):t('church','성당 정문'));
-$('#list').innerHTML=ids.map(i=>{let p=places[i];return '<button data-p="'+i+'" class="place '+(i===chosen?'selected':'')+'">'+badge(p[0])+'<span><b>'+nameOf(p)+'</b><small>'+p[kr?1:2]+'</small></span><span class="push distance">'+dist(p)+'</span>'+icon(6)+'</button>'}).join('')||'<div class="empty">'+t('No matches in this guide. Try another name or select All.','일치하는 시설이 없어요. 전체 탭이나 다른 이름으로 검색해 보세요.')+'</div>';
+new ResizeObserver(()=>{if(map)map.resize();if(!ready)draw(currentIds);updateRedo()}).observe($('#area'));
+function atMenu(){return category===-1 && !$('#search').value.trim()}
+function selectCategory(next){
+  const last=category;
+  if(atMenu())savedGridTop=$('.chips').scrollTop;
+  category=next;resultLimit=batchSize;scope=[];lastView=null;
+  chosen=-1;
+  savedListTop=0;
+  $('#search').value='';
+  searchArea();
+  $('#list').scrollTop=0;
+  if(atMenu()){
+    $('.chips').scrollTop=savedGridTop;
+    ($('.chips [data-id="'+last+'"]')||$('#search')).focus({preventScroll:true});
+  }else $('#allCategories').focus({preventScroll:true});
+}
+$('#allCategories').onclick=()=>selectCategory(-1);
+$('#browse').onkeydown=e=>{if(e.key==='Escape'&&!atMenu()){e.preventDefault();selectCategory(-1)}};
+function render(){panelLabel();updateRedo();document.documentElement.lang=kr?'ko':'en';$('#en').className=kr?'':'on';$('#ko').className=kr?'on':'';$('#search').placeholder=t('Find a place in Suyu','시설명이나 주소 검색');$('h1').textContent=t('Nearby essentials','주변 필수 시설');$('#home').innerHTML=icon(0)+t('Suyu Church','수유동성당');$('#gps').innerHTML=icon(5)+t('My location','내 위치');$('#home').className=user?'':'on';$('#gps').className=user?'on':'';$('#foot').textContent=t('Suyu-dong · Seoul','서울 강북구 수유동');$('#info').textContent=t('Guide & sources','안내 및 출처');
+const menu=atMenu();
+const query=$('#search').value.trim().toLowerCase();
+const title=category>=0?cat(category):t('All places','전체 시설');
+$('#allCategories').hidden=menu;
+$('#allCategories span').textContent=t('Categories','분류')+'  /  '+title;
+$('h1').hidden=!menu;
+$('h1').textContent=t('Choose a category','시설 분류 선택');
+$('#search').placeholder=category>=0?t('Search this category here','이 지역의 선택 분류 검색'):t('Search this area','이 지역의 시설명이나 주소 검색');
+$('.chips').hidden=!menu;
+$('#meta').hidden=$('#list').hidden=menu;
+if(menu){
+  const grid='<div class="ico" style="--c:#516876"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></div>';
+  $('.chips').innerHTML=[1,2,3,6,5,4,0,-2].map(i=>'<button data-id="'+i+'">'+(i<0?grid+t('All places','전체 시설'):badge(i)+cat(i))+'</button>').join('');
+  document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>selectCategory(+b.dataset.id));
+}
+const matches=menu?[]:matchingPlaces(query);
+const ids=matches.slice(0,resultLimit);
+const remaining=matches.length-ids.length;
+const count=remaining?t('Showing '+ids.length+' of '+matches.length,matches.length+'곳 중 '+ids.length+'곳 표시'):ids.length+t(' places','곳');
+$('#meta').dataset.summary=count+t(' · Straight-line distance from ',' · 직선거리 기준 · ')+(user?t('my location','현재 위치'):t('church','성당 정문'));
+updateRedo();
+$('#list').innerHTML=menu?'':ids.map(i=>{let p=places[i];return '<button data-p="'+i+'" class="place '+(i===chosen?'selected':'')+'">'+badge(p[0])+'<span><b>'+nameOf(p)+'</b><small>'+p[kr?1:2]+'</small></span><span class="push distance">'+dist(p)+'</span>'+icon(6)+'</button>'}).join('')||'<div class="empty">'+t('No matching places in this area. Move the map or zoom out and search again.','이 지역에 일치하는 시설이 없어요. 지도를 옮기거나 축소한 뒤 다시 검색해 보세요.')+'</div>';
+if(!menu&&!ids.length&&(pending||failed)){
+  $('#list .empty').textContent=pending?t('Searching…','검색 중…'):t('Unable to load this area. Please retry.','지역 정보를 불러오지 못했어요. 다시 시도해 주세요.');
+}
+if(remaining){
+  const more=document.createElement('button');
+  more.id='morePlaces';
+  const n=Math.min(batchSize,remaining);
+  more.textContent=t('Show '+n+' more',n+'곳 더 보기');
+  more.onclick=()=>{
+    const top=$('#list').scrollTop;
+    resultLimit+=batchSize;
+    render();
+    $('#list').scrollTop=top;
+    document.querySelectorAll('.place')[ids.length]?.focus({preventScroll:true});
+  };
+  $('#list').append(more);
+}
 document.querySelectorAll('.place').forEach(b=>b.onclick=()=>show(+b.dataset.p));renderPlace(chosen);draw(ids);status()}
-$('#search').oninput=()=>{chosen=-1;render();$('#list').scrollTop=0};$('#home').onclick=()=>{gpsRequest++;user=null;category=chosen=-1;notice='';$('#search').value='';render();fit();$('#list').scrollTop=0};
+$('#search').oninput=refreshQuery;$('#home').onclick=()=>{resultLimit=batchSize;gpsRequest++;user=null;category=chosen=-1;notice='';$('#search').value='';searchArea();fit();$('#list').scrollTop=0};
 $('#gps').onclick=()=>{let n=++gpsRequest;notice=t('Locating…','위치 확인 중…');status();function fail(){if(n!==gpsRequest)return;user=null;notice=t('Location unavailable · Using church','위치 확인 불가 · 성당 기준');render();fit()}
 if(!navigator.geolocation)return fail();navigator.geolocation.getCurrentPosition(({coords:c})=>{if(n!==gpsRequest)return;user=[c.longitude,c.latitude];notice=distance(places[0])>2000?t('Outside Suyu · Showing local places only','안내 범위 밖 · 수유동 시설만 표시'):'';render();fit();$('#list').scrollTop=0},fail,{timeout:8000})};
 function language(k){kr=k;notice='';render();if(ready)labels()}
 $('#ko').onclick=()=>language(true);$('#en').onclick=()=>language(false);
 function labels(){for(let l of map.getStyle().layers){if(l.type==='symbol'&&l.layout?.['text-field']&&JSON.stringify(l.layout['text-field']).includes('name')){try{map.setLayoutProperty(l.id,'text-field',['coalesce',['get',kr?'name:ko':'name:en'],['get',kr?'name':'name_en'],['get','name']])}catch{}}}}
 render();
-function startMap(){try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:church,zoom:14,attributionControl:true});map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');map.on('load',()=>{ready=true;$('#plot').hidden=true;labels();if(chosen<0)fit();else revealPin(map,coord(places[chosen]));render()})}catch{status()}}
+if(window.maplibregl)startMap();
+else window.addEventListener('map-library-ready',startMap,{once:true});
+function startMap(){try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:church,zoom:14,attributionControl:true});syncPinSize();map.on('zoom',syncPinSize);map.on('moveend',()=>{if(ready)updateRedo()});map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');map.on('load',()=>{ready=true;$('#plot').hidden=true;labels();if(chosen<0)fit();else revealPin(map,coord(places[chosen]));if(chosen<0)searchArea();else render()})}catch{status()}}
+}
+loadGuide();
 </script>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
-<script async src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" onload="startMap()"></script></html>
+<script async src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" onload="window.dispatchEvent(new Event('map-library-ready'))"></script></html>
