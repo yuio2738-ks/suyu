@@ -107,8 +107,14 @@ main.instant{transition:none}
 <div id="placeDetail"></div></section></div></aside>
 <section id="area"><div id="map"></div><div id="plot"></div><div class="tools"><button id="home"></button><button id="gps"></button></div><button id="redo" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg><span></span></button><div id="state" role="status"></div></section></main>
 <dialog><button id="close" aria-label="Close">×</button><div id="detail"></div></dialog>
-<script src="./walk.js"></script>
-<script src="./search.js"></script>
+<script type="text/javascript">
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    var el=document.getElementById('loading');
+    if(el&&!el.querySelector('button'))el.innerHTML='Open in Safari or Chrome · 기본 브라우저에서 열어 보세요. <button onclick="location.reload()">Retry / 재시도</button>';
+  },12500);
+});
+</script>
 <script>
 const $=s=>document.querySelector(s),paths=['M12 3v7M9 6h6M3 21V12l9-4 9 4v9H3M10 21v-6h4v6','M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z','M5 11l6-6a5.66 5.66 0 0 1 8 8l-6 6a5.66 5.66 0 0 1-8-8ZM8 8l8 8','M12 2l9 4v6q-1 7-9 10Q4 19 3 12V6ZM8 12l3 3 5-6','M5 15V6q0-3 3-3h8q3 0 3 3v9q0 3-3 3H8q-3 0-3-3ZM5 11h14M8 18l-3 3m11-3 3 3M9 14v.5m6-.5v.5','M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0','M9 5l7 7-7 7','M7 7h13v14H7ZM4 17H3V3h12v1','M6 3h3l2 5-3 2q2 4 6 6l2-3 5 2v3q0 4-5 3Q5 18 3 7q-1-4 3-4Z','M5 19 19 5M7 5h12v12'];
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
@@ -143,16 +149,32 @@ function readPlaces(data,categories){
    return [k,...fields,lat,lon,p.phone||'',p.sourceUrl,id];
  });
 }
+async function readJSON(url){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),10000);
+  try{
+    const r=await fetch(url,{signal:controller.signal});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    return await r.json();
+  }finally{clearTimeout(timer)}
+}
+function loadScript(src){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timer=setTimeout(()=>{script.remove();reject(Error('Timeout '+src))},10000);
+    script.onload=()=>{clearTimeout(timer);resolve()};
+    script.onerror=()=>{clearTimeout(timer);reject(Error('Unavailable '+src))};
+    script.src=src;document.head.append(script);
+  });
+}
+let walkScript;
 async function loadGuide(){
  try{
-   const settings=await fetch('./config.json');
-   if(!settings.ok)throw Error('config.json HTTP '+settings.status);
-   const config=await settings.json();
+   const [config]=await Promise.all([readJSON('./config.json'),
+     typeof guideSearch==='undefined'?loadScript('./search.js'):null]);
    validateConfig(config);
    const url=new URL(config.manifest,document.baseURI);
-   const response=await fetch(url);
-   if(!response.ok)throw Error('HTTP '+response.status);
-   const manifest=await response.json();
+   const manifest=await readJSON(url);
    const categories=config.categories.map(v=>v.id);
    document.title=config.title;
    $('header strong').textContent=config.name;
@@ -224,9 +246,7 @@ function updateRedo(){
 function fetchTile(file){
   if(!/^[0-9a-f]{16}\.geojson$/.test(file))throw Error('Invalid tile');
   if(!cache.has(file)){
-    const task=fetch(new URL('tiles/'+file,manifestURL)).then(async res=>{
-      if(!res.ok)throw Error('HTTP '+res.status);
-      const tile=await res.json();
+    const task=readJSON(new URL('tiles/'+file,manifestURL)).then(tile=>{
       if(tile.type!=='FeatureCollection')throw Error('Invalid tile');
       return readPlaces({...manifest,features:[...manifest.features,...tile.features]},categories).slice(1);
     }).catch(e=>{cache.delete(file);throw e});
@@ -423,10 +443,10 @@ async function beginWalk(gps){
     if(ticket!==walkTicket)return;
     const trial=trialFor(dest);
     const url=trial?config.walkTrial.graph:config.walkGraph;
-    if(!graphTasks.has(url))graphTasks.set(url,fetch(url).then(r=>{
-      if(!r.ok)throw Error('data');
-      return r.json();
-    }).then(graph=>({graph,find:walkingNetwork(graph)})).catch(err=>{graphTasks.delete(url);throw err}));
+    if(typeof walkingNetwork==='undefined'&&!walkScript)
+      walkScript=loadScript('./walk.js').catch(err=>{walkScript=null;throw err});
+    if(!graphTasks.has(url))graphTasks.set(url,Promise.all([readJSON(url),walkScript])
+      .then(([graph])=>({graph,find:walkingNetwork(graph)})).catch(err=>{graphTasks.delete(url);throw err}));
     const {graph,find}=await graphTasks.get(url);
     if(ticket!==walkTicket||dest!==chosen)return;
     const path=find(from,to);
@@ -685,7 +705,16 @@ $('#ko').onclick=()=>language(true);$('#en').onclick=()=>language(false);
 function labels(){for(let l of map.getStyle().layers){if(l.type==='symbol'&&l.layout?.['text-field']&&JSON.stringify(l.layout['text-field']).includes('name')){try{map.setLayoutProperty(l.id,'text-field',['coalesce',['get',kr?'name:ko':'name:en'],['get',kr?'name':'name_en'],['get','name']])}catch{}}}}
 render();
 if(window.maplibregl)startMap();
-else window.addEventListener('map-library-ready',startMap,{once:true});
+else {
+  const base='https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl';
+  const css=document.createElement('link');
+  css.rel='stylesheet';css.href=base+'.css';
+  const styleReady=new Promise((resolve,reject)=>{
+    css.onload=resolve;css.onerror=reject;
+  });
+  Promise.all([styleReady,loadScript(base+'.js')]).then(startMap).catch(()=>status());
+  document.head.append(css);
+}
 function startMap(){try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:originPoint,zoom:config.initialZoom,attributionControl:true});syncPinSize();map.on('zoom',syncPinSize);map.on('moveend',()=>{if(ready)updateRedo()});map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');map.once('load',()=>{
   ready=true;
   $('#plot').hidden=true;
@@ -700,7 +729,7 @@ function startMap(){try{map=new maplibregl.Map({container:'map',style:'https://t
   else {render();paintWalk()}
 })}catch{status()}}
 }
-loadGuide();
-</script>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
-<script async src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" onload="window.dispatchEvent(new Event('map-library-ready'))"></script></html>
+// Finish the WebView's document load before requesting optional map assets.
+if(document.readyState==='complete')loadGuide();
+else window.addEventListener('load',()=>setTimeout(loadGuide,0),{once:true});
+</script></html>

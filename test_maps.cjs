@@ -5,7 +5,7 @@ new Function(js);
 const dom={},errors=[];
 function el(){return {value:'',dataset:{},style:{setProperty(){}},classList:{contains(){return false},add(){},remove(){},toggle(){}},querySelector:()=>el(),replaceChildren(){},append(){},before(){},remove(){},focus(){},setAttribute(){},addEventListener(){},clientWidth:800,clientHeight:700}}
 const $=key=>dom[key]??=el();
-const ctx=vm.createContext({hits:0,document:{baseURI:'https://example.org/map/',querySelector:$,createElement:el,querySelectorAll:()=>[],documentElement:{}},window:{addEventListener(){}},ResizeObserver:class{observe(){}},requestAnimationFrame:setImmediate,cancelAnimationFrame:x=>x&&clearImmediate(x),URL,console:{error:e=>{errors.push(e);console.log(e)}},fetch:async url=>{
+const ctx=vm.createContext({hits:0,AbortController,setTimeout,clearTimeout,document:{readyState:'complete',baseURI:'https://example.org/map/',querySelector:$,createElement:el,querySelectorAll:()=>[],documentElement:{}},window:{addEventListener(){}},ResizeObserver:class{observe(){}},requestAnimationFrame:setImmediate,cancelAnimationFrame:x=>x&&clearImmediate(x),URL,console:{error:e=>{errors.push(e);console.log(e)}},fetch:async url=>{
   const path=new URL(url,'https://example.org/map/').pathname.slice(5);return {ok:true,json:async()=>JSON.parse(read(path))}
 }});
 vm.runInContext(read('search.js'),ctx);
