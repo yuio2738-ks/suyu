@@ -1,0 +1,141 @@
+{
+  "title": "Suyu Guide · Seoul",
+  "name": "Suyu Guide",
+  "event": "WYD 2027 · Seoul",
+  "defaultLanguage": "en",
+  "manifest": "./data/manifest.json",
+  "home": {
+    "en": "Suyu Church",
+    "ko": "수유동성당"
+  },
+  "area": {
+    "en": "Suyu-dong · Seoul",
+    "ko": "서울 강북구 수유동"
+  },
+  "bounds": [
+    [
+      127.016,
+      37.634
+    ],
+    [
+      127.0296,
+      37.645
+    ]
+  ],
+  "initialZoom": 14,
+  "fitMaxZoom": 16,
+  "noticeRadiusMeters": 2000,
+  "categories": [
+    {
+      "id": "hospital",
+      "label": {
+        "en": "Hospital",
+        "ko": "병원"
+      },
+      "color": "#ca4558",
+      "icon": "hospital",
+      "callAhead": true
+    },
+    {
+      "id": "pharmacy",
+      "label": {
+        "en": "Pharmacy",
+        "ko": "약국"
+      },
+      "color": "#147d71",
+      "icon": "pharmacy",
+      "callAhead": true
+    },
+    {
+      "id": "police",
+      "label": {
+        "en": "Police",
+        "ko": "경찰"
+      },
+      "color": "#3557b2",
+      "icon": "police"
+    },
+    {
+      "id": "convenience_store",
+      "label": {
+        "en": "Convenience stores",
+        "ko": "편의점"
+      },
+      "color": "#006aa4",
+      "icon": "convenience_store"
+    },
+    {
+      "id": "public_office",
+      "label": {
+        "en": "Public offices",
+        "ko": "공공기관"
+      },
+      "color": "#ab6428",
+      "icon": "public_office"
+    },
+    {
+      "id": "metro",
+      "label": {
+        "en": "Metro",
+        "ko": "지하철"
+      },
+      "color": "#8554aa",
+      "icon": "metro"
+    },
+    {
+      "id": "church",
+      "label": {
+        "en": "Church",
+        "ko": "성당"
+      },
+      "color": "#006858",
+      "icon": "church"
+    }
+  ],
+  "about": {
+    "en": "A small selection near Suyudong Catholic Church. Names in English are guide translations. Pins may indicate a building, not its entrance. Hours and availability are not live.",
+    "ko": "수유동성당 주변 일부 시설을 선별했어요. 영문명은 안내용 번역이며 좌표는 출입구와 다를 수 있어요. 실시간 운영 정보는 제공하지 않아요."
+  },
+  "sources": [
+    [
+      "강북구 보건소 · Hospitals",
+      "https://www.gangbuk.go.kr/health/main/contents.do?menuNo=400176"
+    ],
+    [
+      "강북경찰서 · Police",
+      "https://www.smpa.go.kr/user/nd26862.do"
+    ],
+    [
+      "경찰청 · Police locations",
+      "https://www.data.go.kr/data/15077036/fileData.do"
+    ],
+    [
+      "약국 인허가 자료 · Songdo",
+      "https://ffy.purpleo.co.kr/view/1520"
+    ],
+    [
+      "건강보험심사평가원 자료 · Lala Onnuri",
+      "https://amt.purpleo.kr/article/23776"
+    ],
+    [
+      "한국철도도감 · Suyu Station",
+      "https://k-raildex.com/stations/stn-suyu/"
+    ],
+    [
+      "한국천주교주소록 · Parish",
+      "https://maria.catholic.or.kr/web/addr/catholicInfo.asp?code=201000157&gubun=4"
+    ],
+    [
+      "도로명주소 좌표 · Findby",
+      "https://findby.co.kr/"
+    ],
+    [
+      "© OpenStreetMap contributors",
+      "https://www.openstreetmap.org/copyright"
+    ],
+    [
+      "OpenFreeMap · OpenMapTiles",
+      "https://openfreemap.org/"
+    ]
+  ]
+}
