@@ -3,6 +3,11 @@
   "name": "Suyu Guide",
   "event": "WYD 2027 · Seoul",
   "defaultLanguage": "en",
+  "walkTrial": {
+    "graph": "./data/walk-trial.json",
+    "destinations": ["suyu-3-center", "seoul-hyundai-hospital"]
+  },
+  "walkGraph": "./data/walk.json",
   "manifest": "./data/manifest.json",
   "home": {
     "en": "Suyu Church",
