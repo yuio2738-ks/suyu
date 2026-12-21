@@ -25,6 +25,6 @@ for key,features in sorted(tiles.items()):
     content=encode({'type':'FeatureCollection','features':features})
     name=hashlib.sha256(content).hexdigest()[:16]+'.geojson'
     (root/'tiles'/name).write_bytes(content)
-    manifest['tiles'].append(dict(file=name,bbox=[min(xs),min(ys),max(xs),max(ys)],categories=sorted({f['properties']['category'] for f in features})))
+    manifest['tiles'].append(dict(file=name,ids=[f['id'] for f in features],bbox=[min(xs),min(ys),max(xs),max(ys)],categories=sorted({f['properties']['category'] for f in features})))
 (root/'manifest.json').write_bytes(encode(manifest))
 print(len(tiles),'tiles,',len(seen),'facilities')

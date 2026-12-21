@@ -34,6 +34,11 @@ main.instant{transition:none}
 #browse{display:flex;flex-direction:column;min-height:0;flex:1}
 #browse[hidden],#placeView[hidden]{display:none}
 #placeView{min-height:0;display:flex;flex:1;flex-direction:column}
+.placeBar{display:flex;align-items:center;justify-content:space-between;padding-right:60px;gap:4px}
+@media(max-width:760px){.placeBar{padding-right:12px}}
+#sharePlace{display:flex;gap:6px;align-items:center;justify-content:center;border-radius:22px;padding:0 14px;height:40px;background:#e5f4ef;color:#005f4d;font-weight:600;font-size:14px}
+#sharePlace:hover{background:#cfebe2}
+#sharePlace svg{width:17px;height:17px;stroke-width:2}
 #backList{align-self:flex-start;padding:0 16px;min-height:48px;color:#006858;font-weight:600;border-radius:10px}
 #backList:hover{background:#edf8f5}
 #placeDetail{overflow:auto;padding:12px 20px 22px;border-top:1px solid #e5eeeb;line-height:1.5}
@@ -103,7 +108,8 @@ main.instant{transition:none}
 <header><div class="mark"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM12 6v8m-3-5h6"/></svg></div><strong></strong><small></small><div class="lang push"><button id="en">EN</button><button id="ko">한국어</button></div></header>
 <div id="loading" role="status">Loading places… · 시설 정보 불러오는 중</div><main class="folded"><aside><button id="togglePanel" aria-controls="facilities" aria-expanded="false"><svg class="listIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg><svg class="arrowIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span></span></button><div id="facilities"><div id="browse"><div class="intro"><button id="allCategories" class="row" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button><h1></h1><label class="row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" autocomplete="off" enterkeyhint="search"></label></div><div class="chips"></div><div id="meta"></div><div id="list"></div><footer class="row"><span id="foot"></span><button class="push" id="info"></button></footer></div>
 <section id="placeView" hidden aria-labelledby="placeName">
-<button class="row" id="backList"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button>
+<div class="placeBar"><button class="row" id="backList"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button>
+<button id="sharePlace" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg><span aria-live="polite"></span></button></div>
 <div id="placeDetail"></div></section></div></aside>
 <section id="area"><div id="map"></div><div id="plot"></div><div class="tools"><button id="home"></button><button id="gps"></button></div><button id="redo" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg><span></span></button><div id="state" role="status"></div></section></main>
 <dialog><button id="close" aria-label="Close">×</button><div id="detail"></div></dialog>
@@ -179,14 +185,14 @@ async function loadGuide(){
    document.title=config.title;
    $('header strong').textContent=config.name;
    $('header small').textContent=config.event;
-   initGuide(readPlaces(manifest,categories),manifest,config,categories,url);
+   await initGuide(readPlaces(manifest,categories),manifest,config,categories,url);
    $('#loading').remove();
  }catch(e){
    $('#loading').innerHTML='Unable to load places · 시설 정보를 불러오지 못했어요. <button onclick="location.reload()">Retry / 재시도</button>';
    console.error(e);
  }
 }
-function initGuide(places,manifest,config,categories,manifestURL){
+async function initGuide(places,manifest,config,categories,manifestURL){
 const local=v=>kr?v.ko:v.en;
 const htmlLabel=v=>local(v).replaceAll('&','&amp;');
 const categoryIcon=i=>icon(icons.get(config.categories[i].icon));
@@ -195,7 +201,17 @@ const [[west,south],[east,north]]=config.bounds;
 const defaultView={x:(west+east)/2,y:(south+north)/2,zoom:1};
 
 
-let kr=config.defaultLanguage==='ko',category=-1,chosen=-1,user=null,map,markers=[],ready=false,notice='',gpsRequest=0;
+const storageKey='guide:'+new URL(document.baseURI).pathname+':'+manifest.referenceId+':';
+function readSetting(store,key){
+  try{return JSON.parse(window[store].getItem(storageKey+key))}catch{return null}
+}
+function writeSetting(store,key,value){
+  try{window[store].setItem(storageKey+key,JSON.stringify(value))}catch{}
+}
+const lang=readSetting('localStorage','lang');
+const saved=readSetting('sessionStorage','view')||{};
+const incoming=new URL(document.baseURI).searchParams.get('place');
+let kr=(['en','ko'].includes(lang)?lang:config.defaultLanguage)==='ko',category=-1,chosen=-1,user=null,map,markers=[],ready=false,notice='',gpsRequest=0;
 const t=(e,k)=>kr?k:e,cat=i=>htmlLabel(config.categories[i].label),nameOf=p=>p[kr?2:1],coord=p=>[p[6],p[5]],originPoint=coord(places[0]),dialog=$('dialog');
 function distance(p){let [x,y]=user||originPoint;let r=Math.PI/180;return 12742000*Math.asin(Math.sqrt(Math.sin((p[5]-y)*r/2)**2+Math.cos(y*r)*Math.cos(p[5]*r)*Math.sin((p[6]-x)*r/2)**2))}
 function dist(p){let n=distance(p);return !user&&p===places[0]?t('Start','기준점'):n<1000?Math.round(n)+' m':(n/1000).toFixed(1)+' km'}
@@ -215,6 +231,71 @@ const cache=new Map(), redo=$('#redo');
 let scope=[], pending=false, failed=false, requestId=0, lastView=null;
 const overview={...defaultView};
 let overviewMoved=false;
+function validView(v){
+  return !!v && [v.x,v.y,v.z].every(Number.isFinite) && Math.abs(v.x)<=180 && Math.abs(v.y)<=90 && v.z>=0 && v.z<=24;
+}
+function remember(){
+  if(!restored)return;
+  const center=ready?map.getCenter?.():null;
+  const x=center?center.lng:overview.x,y=center?center.lat:overview.y;
+  const z=ready?map.getZoom():config.initialZoom+Math.log2(overview.zoom);
+  const state={category:category===-2?'*':categories[category]||null,folded:layout.classList.contains('folded')};
+  // Never persist a GPS fix as the camera center.
+  if((ready||overviewMoved)&&validView({x,y,z}) && !(user && Math.abs(x-user[0])<.00001 && Math.abs(y-user[1])<.00001))
+    Object.assign(state,{x,y,z});
+  writeSetting('sessionStorage','view',state);
+}
+function restore(){
+  category=saved.category==='*'?-2:categories.indexOf(saved.category);
+  if(validView(saved)){
+    Object.assign(overview,{x:saved.x,y:saved.y,zoom:2**(saved.z-config.initialZoom)});
+    overviewMoved=true;
+  }
+  if(category!==-1)foldPanel(saved.folded===true);
+}
+let chosenShared=false,restored=false;
+function clearIncoming(){
+  if(!chosenShared)return;
+  chosenShared=false;
+  const url=new URL(document.baseURI);
+  url.searchParams.delete('place');
+  try{window.history.replaceState(window.history.state,'',url.href)}catch{}
+}
+async function openPlace(id){
+  let i=places.findIndex(p=>p[9]===id);
+  if(i<0){
+    const tile=manifest.tiles.find(tile=>tile.ids?.includes(id));
+    if(!tile)return false;
+    const group=await fetchTile(tile.file);
+    const p=group.find(item=>item[9]===id);
+    if(!p)return false;
+    i=places.push(p)-1;
+  }
+  chosenShared=true;
+  show(i);
+  return true;
+}
+let feedbackTimer;
+function shareLabel(){
+  $('#sharePlace span').textContent=t('Share','공유');
+}
+$('#sharePlace').onclick=async()=>{
+  const p=places[chosen];
+  if(!p)return;
+  const url=new URL(document.baseURI);
+  url.search='';url.hash='';
+  url.searchParams.set('place',p[9]);
+  if(navigator.share){
+    try{await navigator.share({title:nameOf(p),url:url.href});return}
+    catch(err){if(err.name==='AbortError')return}
+  }
+  try{await navigator.clipboard.writeText(url.href)}
+  catch{window.prompt(t('Copy place link','장소 링크 복사'),url.href);return}
+  if(places[chosen]!==p)return;
+  clearTimeout(feedbackTimer);
+  $('#sharePlace span').textContent=t('Copied','복사됨');
+  feedbackTimer=setTimeout(shareLabel,2000);
+};
 function overviewRect(){
   const el=$('#plot'), width=el.clientWidth,height=el.clientHeight;
   const dx=(east-west)*.57/overview.zoom,dy=(north-south)*.44/overview.zoom;
@@ -321,13 +402,13 @@ plot.onpointermove=e=>{
   overview.y=drag.startY+(e.clientY-drag.y)/drag.sy;
   draw(currentIds);
 };
-plot.onpointerup=plot.onpointercancel=()=>{drag=null;updateRedo()};
+plot.onpointerup=plot.onpointercancel=()=>{drag=null;updateRedo();remember()};
 plot.addEventListener('wheel',e=>{
   if(ready)return;
   e.preventDefault();
   overviewMoved=true;
   overview.zoom=Math.min(16,Math.max(.5,overview.zoom*Math.exp(-e.deltaY*.001)));
-  draw(currentIds);updateRedo();
+  draw(currentIds);updateRedo();remember();
 },{passive:false});
 function pinSize(zoom){
   return Math.min(36,Math.max(8,Math.round(20*Math.pow(2,(zoom-14)*0.55))));
@@ -345,6 +426,7 @@ function syncPinSize(){
 }
 let savedListTop=0, savedGridTop=0, currentIds=[];
 function show(i){
+  if(chosenShared && chosen>=0 && chosen!==i)clearIncoming();
   if(i!==chosen)resetWalk();
   cancelQuery();
   if(pending){requestId++;pending=false;failed=true;}
@@ -373,9 +455,11 @@ function centerOn(point){
     [overview.x,overview.y]=point;
     draw(currentIds);
     updateRedo();
+    remember();
   }
 }
 function backToList(){
+  clearIncoming();
   resetWalk();
   const previous=chosen;
   chosen=-1;
@@ -536,6 +620,7 @@ function renderPlace(i){
 $('#browse').hidden=i>=0;
 $('#placeView').hidden=i<0;
 if(i<0)return;
+shareLabel();
 $('#backList span').textContent=atMenu()?t('Categories','분류로'):t('Back to list','목록으로');
 let p=places[i],k=p[0],addr=p[3],query=encodeURIComponent(mapsPlace(p));
 $('#placeDetail').innerHTML='<div class="row">'+badge(k)+cat(k)+' · '+dist(p)+'</div><h2 id="placeName">'+nameOf(p)+'</h2>'+p[kr?1:2]+'<p class="address"><button id="copy" aria-label="'+t('Copy Korean address','한글 주소 복사')+'">'+icon(7)+'</button>'+(kr?addr:p[4])+'<small>'+(kr?p[4]:addr)+'</small></p>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+p[7]+'</a>':'')+'<div class="actions"><a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">'+t('Google Maps','구글 지도')+icon(9)+'</a>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+icon(8)+t('Call','전화')+'</a>':'')+'</div><small>'+t('Approximate pin · Header shows straight-line distance.','위치는 근사치이며 상단 거리는 직선거리예요.')+(config.categories[k].callAhead?t(' Call ahead to check availability.',' 방문 전에 운영 여부를 확인하세요.'):'')+'</small>';
@@ -608,6 +693,7 @@ function foldPanel(folded){
     $('.chips').scrollTop=savedGridTop;
   }
   panelLabel();
+  if(restored)remember();
 }
 let swipeStart=null, swiped=false;
 togglePanel.onpointerdown=e=>{
@@ -637,6 +723,7 @@ function selectCategory(next){
   chosen=-1;
   savedListTop=0;
   $('#search').value='';
+  remember();
   searchArea();
   $('#list').scrollTop=0;
   if(atMenu()){
@@ -700,10 +787,23 @@ $('#home').onclick=()=>{
 $('#gps').onclick=()=>{
   resetWalk();let n=++gpsRequest;notice=t('Locating…','위치 확인 중…');status();function fail(){if(n!==gpsRequest)return;user=null;notice=t('Location unavailable · Using ','위치 확인 불가 · 기준점 ')+local(config.home);render()}
 if(!navigator.geolocation)return fail();navigator.geolocation.getCurrentPosition(({coords:c})=>{if(n!==gpsRequest)return;user=[c.longitude,c.latitude];notice=distance(places[0])>config.noticeRadiusMeters?t('Outside guide area · ','안내 범위 밖 · ')+local(config.area):'';render();centerOn(user);$('#list').scrollTop=0},fail,{timeout:8000})};
-function language(k){kr=k;notice='';render();if(ready)labels()}
+function language(k){kr=k;writeSetting('localStorage','lang',kr?'ko':'en');notice='';render();if(ready)labels()}
 $('#ko').onclick=()=>language(true);$('#en').onclick=()=>language(false);
 function labels(){for(let l of map.getStyle().layers){if(l.type==='symbol'&&l.layout?.['text-field']&&JSON.stringify(l.layout['text-field']).includes('name')){try{map.setLayoutProperty(l.id,'text-field',['coalesce',['get',kr?'name:ko':'name:en'],['get',kr?'name':'name_en'],['get','name']])}catch{}}}}
-render();
+let opened=false;
+if(incoming!==null){
+  try{
+    opened=await openPlace(incoming);
+    if(!opened)notice=t('Place not found. Try searching.','공유한 장소를 찾을 수 없어요. 검색해 보세요.');
+  }catch{notice=t('Unable to open place. Reload to retry.','장소를 열지 못했어요. 새로고침해 주세요.')}
+}
+if(!opened){
+  restore();
+  if(category!==-1)searchArea();else render();
+}
+restored=true;
+window.addEventListener('pagehide',remember);
+document.addEventListener?.('visibilitychange',()=>{if(document.hidden)remember()});
 if(window.maplibregl)startMap();
 else {
   const base='https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl';
@@ -715,7 +815,7 @@ else {
   Promise.all([styleReady,loadScript(base+'.js')]).then(startMap).catch(()=>status());
   document.head.append(css);
 }
-function startMap(){try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:originPoint,zoom:config.initialZoom,attributionControl:true});syncPinSize();map.on('zoom',syncPinSize);map.on('moveend',()=>{if(ready)updateRedo()});map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');map.once('load',()=>{
+function startMap(){try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:originPoint,zoom:config.initialZoom,attributionControl:true});syncPinSize();map.on('zoom',syncPinSize);map.on('moveend',()=>{if(ready){updateRedo();remember()}});map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');map.once('load',()=>{
   ready=true;
   $('#plot').hidden=true;
   labels();
