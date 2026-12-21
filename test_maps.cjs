@@ -24,6 +24,8 @@ vm.runInContext(read('walk.js'),ctx);
 (async()=>{
 await vm.runInContext(js.replace("$('#backList').onclick=backToList;", "globalThis.select=selectCategory;$('#backList').onclick=backToList;"),ctx);
 assert.deepEqual(errors,[]);mock.load();ctx.select(-2);await tick();
+assert.match($('#foot').textContent,/Suyu 3-dong · [0-9]+ places/);
+assert(!html.includes('id="meta"'));
 const pin=pins.find(p=>p.title.includes('Hyundai'));assert(pin);pin.onclick();
 assert.equal(trace.length,2);
 await buttons.findLast(b=>b.textContent==='Suyu Church').onclick();
@@ -34,5 +36,35 @@ buttons.findLast(b=>b.textContent==='Clear route').onclick();
 $('#backList').onclick();$('#ko').onclick();ctx.select(0);await tick();$('#gps').onclick();
 assert.equal(trace.length,2);
 $('#home').onclick();assert.equal(trace.length,3);assert.deepEqual(errors,[]);
+assert.equal($('#placeView').hidden,false);
+assert.match($('#placeDetail').innerHTML,/수유동성당/);
+$('#help').onclick();
+assert.equal($('#helpView').hidden,false);
+assert.match($('#helpContent').innerHTML,/tel:119/);
+assert.match($('#helpContent').innerHTML,/tel:112/);
+assert.equal($('#helpContent').innerHTML.match(/data-case=/g).length,4);
+$('#helpBack').onclick();
+assert.equal($('#helpView').hidden,true);
+assert.equal($('#placeView').hidden,false);
+$('#backList').onclick();
+assert.match($('#allCategories span').textContent,/병원/);
+assert.equal(trace.length,3);
+const modes=new Set();
+$('main').classList={remove:key=>modes.delete(key),contains:key=>modes.has(key),toggle(key,on){if(on)modes.add(key);else modes.delete(key)}};
+const drag=(el,dy)=>{
+ el.setPointerCapture=()=>{};
+ el.onpointerdown({isPrimary:true,button:0,clientY:100});
+ el.onpointerup({isPrimary:true,clientY:100+dy});
+ el.onclick({detail:1});
+};
+drag($('#panelGrip'),-60);
+assert(modes.has('full') && $('#area').inert);
+drag($('#panelGrip'),70);
+assert(!modes.has('full') && !$('#area').inert);
+drag($('#panelGrip'),65);
+assert(modes.has('folded'));
+drag($('#togglePanel'),-65);
+assert.equal(modes.size,0);
+assert.equal(trace.length,3);
 console.log('PASS mock camera',trace)
 })().catch(e=>{console.error(e);process.exitCode=1})

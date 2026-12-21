@@ -1,13 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guide</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#182e39;background:#fff;font:15px Arial,'Apple SD Gothic Neo',sans-serif}button,a,input{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;background:none;padding:0}header,.row,.actions,.tools,.mark{display:flex;align-items:center;gap:10px}header{height:72px;padding:0 26px;border-bottom:1px solid #dde5e6}header strong{font-size:23px;letter-spacing:-1px}header small{border-left:1px solid #d9dfdf;padding-left:15px;margin-left:6px;color:#587078}.mark{background:#006858;color:white;border-radius:13px;width:38px;height:38px;justify-content:center}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.push{margin-left:auto}.lang{display:flex;padding:3px;background:#eff3f3;border-radius:10px}.lang button{padding:7px 12px;font-size:13px;border-radius:8px}.lang .on{background:white;box-shadow:0 1px 4px #1232;font-weight:bold}main{height:calc(100dvh - 72px);display:grid;grid-template-columns:410px 1fr}aside{min-width:0;display:flex;flex-direction:column;min-height:0;z-index:2;box-shadow:4px 0 15px #1231}.intro{padding:25px 23px 14px}h1{margin:0 0 16px;font-size:28px;letter-spacing:-1px}label{border:1px solid #d6e0df;border-radius:12px;padding:12px 14px;color:#64787a}input{border:0;outline:none;width:100%;background:none;color:#152d33;font-size:16px}label:focus-within{outline:2px solid #198973}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.chips button,.tools button,.actions>*{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dae4e3;border-radius:24px;padding:9px 12px;font-size:13px;font-weight:600;background:white}.chips .on,.actions .primary{background:#006858;color:white;border-color:#006858}.chips svg,.tools svg,.actions svg{width:16px;height:16px}#meta,footer{font-size:12px;color:#586d72;padding:13px 23px;background:#f6f8f8;border-block:1px solid #e7eded}#list{overflow:auto;flex:1}.place{width:100%;display:flex;gap:13px;align-items:center;text-align:left;padding:18px 21px;border-bottom:1px solid #e8eeee}.place:hover,.selected{background:#eef9f5}.selected{box-shadow:inset 4px 0 #00806a}.ico{display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--c) 11%,white);color:var(--c);width:43px;height:43px;flex:none}.place b{font-size:16px;letter-spacing:-.3px}.place small,dialog small{display:block;color:#64777d;margin-top:5px;line-height:1.5}.place>span{min-width:0;overflow-wrap:anywhere}.place>svg{margin-left:auto;flex:none;width:15px;color:#829595}footer button{text-decoration:underline}#area{min-width:0;position:relative;overflow:hidden;background:#edf2ed}#map,#plot{position:absolute;inset:0}#plot{background:radial-gradient(#b9cec8 1px,transparent 1px) 0 0/17px 17px,#ecf3ee}#plot:before{content:'';position:absolute;inset:22% 24%;border:1px dashed #93bdb4;border-radius:100%;box-shadow:0 0 0 85px #beded328,0 0 0 170px #bfdfd430}.tools{position:absolute;top:18px;left:18px;right:18px;flex-wrap:wrap;pointer-events:none}.tools button{pointer-events:auto;padding:12px 15px;box-shadow:0 2px 8px #1d3b4220;border:none}.tools .on{color:white;background:#006858}.pin{position:absolute;display:grid;place-items:center;background:var(--c);color:white;border:3px solid white;width:39px;height:39px;border-radius:50%;box-shadow:0 2px 7px #112d3850;z-index:2}.pin:hover,.pin:focus,.pin.active{z-index:6;outline:4px solid #00685836}.pin span{position:absolute;top:38px;white-space:nowrap;color:#163436;background:white;border-radius:7px;font-size:12px;font-weight:bold;padding:5px 8px;box-shadow:0 1px 6px #1232}.pin.wide{width:45px;height:45px}.pin.wide span{top:45px}#plot .pin{transform:translate(-50%,-50%)}#state{position:absolute;bottom:24px;left:15px;padding:6px 9px;font-size:12px;background:#fffe;border-radius:7px;max-width:85%}#state:empty{display:none}dialog{color:inherit;border:0;border-radius:23px;width:min(390px,93vw);padding:25px;box-shadow:0 10px 55px #1233}dialog::backdrop{background:#132c3960}dialog h2{margin:18px 0 4px;letter-spacing:-.6px}dialog p{line-height:1.6}dialog a{color:#006858}#close{font-size:25px;float:right;width:36px;height:36px;border-radius:100%;background:#eff3f3}.actions{margin:18px 0;flex-wrap:wrap}.actions>*{text-decoration:none;padding:13px 15px}.address{background:#f2f6f5;border-radius:12px;padding:14px;line-height:1.6}.address button{float:right;padding:5px}.empty{padding:24px}.maplibregl-marker.pin{position:absolute}.maplibregl-ctrl-attrib{font-size:10px}
-@media(max-width:760px){header{height:57px;padding:0 14px}header small{display:none}header strong{font-size:20px}.mark{height:33px;width:33px}main{height:calc(100dvh - 57px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(245px,42%) 1fr}#area{grid-row:1}.intro{padding:14px 15px 10px}h1{display:none}.chips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;margin-top:10px}.chips button{flex:none;padding:9px 12px}label{padding:10px 12px}.tools{top:10px;left:10px;gap:6px}.tools button{padding:10px 12px;font-size:12px}.place{padding:13px 16px}#meta,footer{padding:9px 15px}.pin{width:32px;height:32px;border-width:2px}.pin svg{width:18px}.pin span{top:32px}.pin.wide{width:36px;height:36px}.pin.wide span{top:36px}#state{bottom:4px;left:4px;font-size:10px}aside{overflow:hidden}.place b{font-size:15px}}@media(max-height:610px){main{height:auto;grid-template-rows:310px auto;grid-template-columns:minmax(0,1fr)}#area{grid-row:1}}
+*{box-sizing:border-box}body{margin:0;color:#182e39;background:#fff;font:15px Arial,'Apple SD Gothic Neo',sans-serif}button,a,input{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;background:none;padding:0}header,.row,.actions,.tools,.mark{display:flex;align-items:center;gap:10px}header{height:72px;padding:0 26px;border-bottom:1px solid #dde5e6}header strong{font-size:23px;letter-spacing:-1px}header small{border-left:1px solid #d9dfdf;padding-left:15px;margin-left:6px;color:#587078}.mark{background:#006858;color:white;border-radius:13px;width:38px;height:38px;justify-content:center}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.push{margin-left:auto}.lang{display:flex;padding:3px;background:#eff3f3;border-radius:10px}.lang button{padding:7px 12px;font-size:13px;border-radius:8px}.lang .on{background:white;box-shadow:0 1px 4px #1232;font-weight:bold}main{height:calc(100dvh - 72px);display:grid;grid-template-columns:410px 1fr}aside{min-width:0;display:flex;flex-direction:column;min-height:0;z-index:2;box-shadow:4px 0 15px #1231}.intro{padding:25px 23px 14px}h1{margin:0 0 16px;font-size:28px;letter-spacing:-1px}label{border:1px solid #d6e0df;border-radius:12px;padding:12px 14px;color:#64787a}input{border:0;outline:none;width:100%;background:none;color:#152d33;font-size:16px}label:focus-within{outline:2px solid #198973}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.chips button,.tools button,.actions>*{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dae4e3;border-radius:24px;padding:9px 12px;font-size:13px;font-weight:600;background:white}.chips .on,.actions .primary{background:#006858;color:white;border-color:#006858}.chips svg,.tools svg,.actions svg{width:16px;height:16px}footer{font-size:12px;color:#586d72;padding:13px 23px;background:#f6f8f8;border-block:1px solid #e7eded}#list{overflow:auto;flex:1}.place{width:100%;display:flex;gap:13px;align-items:center;text-align:left;padding:18px 21px;border-bottom:1px solid #e8eeee}.place:hover,.selected{background:#eef9f5}.selected{box-shadow:inset 4px 0 #00806a}.ico{display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--c) 11%,white);color:var(--c);width:43px;height:43px;flex:none}.place b{font-size:16px;letter-spacing:-.3px}.place small,dialog small{display:block;color:#64777d;margin-top:5px;line-height:1.5}.place>span{min-width:0;overflow-wrap:anywhere}.place>svg{margin-left:auto;flex:none;width:15px;color:#829595}footer button{text-decoration:underline}#area{min-width:0;position:relative;overflow:hidden;background:#edf2ed}#map,#plot{position:absolute;inset:0}#plot{background:radial-gradient(#b9cec8 1px,transparent 1px) 0 0/17px 17px,#ecf3ee}#plot:before{content:'';position:absolute;inset:22% 24%;border:1px dashed #93bdb4;border-radius:100%;box-shadow:0 0 0 85px #beded328,0 0 0 170px #bfdfd430}.tools{position:absolute;top:18px;left:18px;right:18px;flex-wrap:wrap;pointer-events:none}.tools button{pointer-events:auto;padding:12px 15px;box-shadow:0 2px 8px #1d3b4220;border:none}.tools .on{color:white;background:#006858}.pin{position:absolute;display:grid;place-items:center;background:var(--c);color:white;border:3px solid white;width:39px;height:39px;border-radius:50%;box-shadow:0 2px 7px #112d3850;z-index:2}.pin:hover,.pin:focus,.pin.active{z-index:6;outline:4px solid #00685836}.pin span{position:absolute;top:38px;white-space:nowrap;color:#163436;background:white;border-radius:7px;font-size:12px;font-weight:bold;padding:5px 8px;box-shadow:0 1px 6px #1232}.pin.wide{width:45px;height:45px}.pin.wide span{top:45px}#plot .pin{transform:translate(-50%,-50%)}#state{position:absolute;bottom:24px;left:15px;padding:6px 9px;font-size:12px;background:#fffe;border-radius:7px;max-width:85%}#state:empty{display:none}dialog{color:inherit;border:0;border-radius:23px;width:min(390px,93vw);padding:25px;box-shadow:0 10px 55px #1233}dialog::backdrop{background:#132c3960}dialog h2{margin:18px 0 4px;letter-spacing:-.6px}dialog p{line-height:1.6}dialog a{color:#006858}#close{font-size:25px;float:right;width:36px;height:36px;border-radius:100%;background:#eff3f3}.actions{margin:18px 0;flex-wrap:wrap}.actions>*{text-decoration:none;padding:13px 15px}.address{background:#f2f6f5;border-radius:12px;padding:14px;line-height:1.6}.address button{float:right;padding:5px}.empty{padding:24px}.maplibregl-marker.pin{position:absolute}.maplibregl-ctrl-attrib{font-size:10px}
+@media(max-width:760px){header{height:57px;padding:0 14px}header small{display:none}header strong{font-size:20px}.mark{height:33px;width:33px}main{height:calc(100dvh - 57px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(245px,42%) 1fr}#area{grid-row:1}.intro{padding:14px 15px 10px}h1{display:none}.chips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;margin-top:10px}.chips button{flex:none;padding:9px 12px}label{padding:10px 12px}.tools{top:10px;left:10px;gap:6px}.tools button{padding:10px 12px;font-size:12px}.place{padding:13px 16px}footer{padding:9px 15px}.pin{width:32px;height:32px;border-width:2px}.pin svg{width:18px}.pin span{top:32px}.pin.wide{width:36px;height:36px}.pin.wide span{top:36px}#state{bottom:4px;left:4px;font-size:10px}aside{overflow:hidden}.place b{font-size:15px}}@media(max-height:610px){main{height:auto;grid-template-rows:310px auto;grid-template-columns:minmax(0,1fr)}#area{grid-row:1}}
 #facilities{display:flex;flex-direction:column;min-height:0;flex:1}
 #togglePanel{display:flex;align-items:center;justify-content:center;gap:6px;flex:none;align-self:center;width:44px;height:44px;border-radius:50%;color:white;font-weight:600;font-size:14px;touch-action:none;user-select:none}
-#togglePanel[aria-expanded="true"] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#togglePanel svg.arrowIcon{width:34px;height:34px;padding:6px;border-radius:50%;background:#006858;stroke-width:2.4;box-shadow:0 2px 6px #153a3633}
-#togglePanel:hover .arrowIcon{background:#005849}
-@media(min-width:761px) and (min-height:611px){main:not(.folded) .intro{padding-top:18px}h1{padding-right:42px}}
+@media(min-width:761px) and (min-height:611px){main:not(.folded) .intro{padding-top:18px}}
 #togglePanel:focus-visible{outline:2px solid #006858;outline-offset:-3px}
 #togglePanel svg{width:18px;height:18px}
 main.folded{position:relative;height:calc(100dvh - 72px);grid-template-columns:minmax(0,1fr);grid-template-rows:100% 0fr}
@@ -17,16 +14,12 @@ main.folded aside{position:absolute;inset:auto auto calc(34px + env(safe-area-in
 .folded #togglePanel{width:auto;min-width:86px;padding:0 17px;height:44px;border:1px solid #fff9;border-radius:999px;background:#006858;color:white;box-shadow:0 3px 12px #153a3640;white-space:nowrap;gap:7px}
 .folded #togglePanel:hover{background:#005849}
 .folded #togglePanel:focus-visible{outline-color:white;outline-offset:-4px}
-#togglePanel .listIcon,.folded #togglePanel .arrowIcon{display:none}
-.folded #togglePanel .listIcon{display:block}
 @media(max-width:760px){.folded #state{bottom:2px;max-width:calc(100% - 80px)}}
 @media(max-width:760px){main.folded{height:calc(100dvh - 57px)}.intro{padding-top:6px}}
 @media(max-width:760px) and (min-height:611px){main{grid-template-rows:42% 1fr;transition:grid-template-rows .22s ease}}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
 main:not(.folded) aside{position:relative;overflow:visible;z-index:10}
-main:not(.folded) #togglePanel{position:absolute;z-index:2;right:12px;top:10px}
 @media(max-width:760px),(max-height:610px){
- main:not(.folded) #togglePanel{top:auto;bottom:calc(100% + 5px);right:50%;transform:translateX(50%)}
  main:not(.folded) .intro{padding-top:12px}
  main:not(.folded) #state{max-width:calc(50% - 28px)}
 }
@@ -34,8 +27,7 @@ main.instant{transition:none}
 #browse{display:flex;flex-direction:column;min-height:0;flex:1}
 #browse[hidden],#placeView[hidden]{display:none}
 #placeView{min-height:0;display:flex;flex:1;flex-direction:column}
-.placeBar{display:flex;align-items:center;justify-content:space-between;padding-right:60px;gap:4px}
-@media(max-width:760px){.placeBar{padding-right:12px}}
+.placeBar{display:flex;align-items:center;justify-content:space-between;padding-right:12px;gap:4px}
 #sharePlace{display:flex;gap:6px;align-items:center;justify-content:center;border-radius:22px;padding:0 14px;height:40px;background:#e5f4ef;color:#005f4d;font-weight:600;font-size:14px}
 #sharePlace:hover{background:#cfebe2}
 #sharePlace svg{width:17px;height:17px;stroke-width:2}
@@ -67,7 +59,9 @@ main.instant{transition:none}
 #browse .chips button:focus-visible{outline:2px solid #006858;outline-offset:-2px}
 #browse .chips .ico{width:36px;height:36px;border-radius:11px}
 #browse .chips svg{width:21px;height:21px}
-#browse footer{margin-top:auto}
+#browse footer{margin-top:auto;flex:none;white-space:nowrap}
+#foot{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#info{flex:none}
 @media(max-width:760px){#browse .intro{padding:14px 15px 10px}#browse h1{margin-bottom:10px;font-size:19px}#browse .chips{gap:8px;padding:0 15px 12px}#browse .chips button{padding:7px;gap:8px;font-size:13px}#browse .chips .ico{width:32px;height:32px}}
 @media(max-width:360px){#browse .chips button{font-size:12px;gap:5px;overflow-wrap:anywhere}}
 /* Keep map controls above markers, including the active pin. */
@@ -104,9 +98,74 @@ main.instant{transition:none}
 #walk .trialWarning{color:#804109;background:#fff3dc;border-radius:8px;padding:8px 10px;margin:8px 0 2px}
 #walk a{display:inline-block;font-size:11px;margin-top:4px}
 #walk small{color:#435c7a;font-size:12px}
+
+#help{background:#fff1f2;color:#a32239;border:1px solid #ffd5db;border-radius:20px;min-height:38px;padding:0 12px;gap:5px;font-size:14px;font-weight:700;white-space:nowrap}
+#help:hover,#help[aria-expanded=true]{background:#ac253b;color:white}
+#help svg{width:18px;height:18px}
+header strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){header{gap:6px;padding:0 9px}header strong{font-size:17px}.lang button{padding:9px 7px}#help{padding:0 8px;font-size:13px}}
+@media(max-width:365px){header .mark{display:none}}
+#facilities.helpOpen #browse,#facilities.helpOpen #placeView{display:none}
+#helpView:not([hidden]){display:flex;flex-direction:column;min-height:0;flex:1}
+#helpBack{min-height:48px;align-self:flex-start;padding:0 18px;color:#006858;font-weight:600}
+#helpBody{overflow:auto;overscroll-behavior:contain;padding:16px 18px 24px;border-top:1px solid #e5eeeb}
+#helpTitle{font-size:22px;letter-spacing:-.6px;margin:0 0 14px;outline:none}
+#helpContent{display:grid;gap:9px}
+.helpNumbers{display:flex;gap:8px;margin-bottom:5px}
+.helpNumbers a,.helpAction{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:13px;min-height:46px;text-decoration:none;font-weight:bold;background:#006858;color:white}
+.helpNumbers a{flex:1;flex-direction:column;gap:2px;padding:8px;background:#fff1f2;color:#a32239;font-size:20px}
+.helpNumbers small{font-size:13px}
+.helpOption{display:flex;align-items:center;gap:12px;min-height:54px;text-align:left;padding:9px 13px;border:1px solid #dde8e6;border-radius:14px;font-weight:600}
+.helpOption svg{color:#006858}
+.helpOption:after{content:'';margin:0 5px 0 auto;width:7px;height:7px;transform:rotate(45deg);border:solid #637779;border-width:2px 2px 0 0}
+.helpOption:hover,#helpBack:hover{background:#edf8f5}
+.helpPhrase{background:#edf8f5;border-radius:16px;padding:19px;color:#123e36;font-size:clamp(24px,5vw,30px);font-weight:700;line-height:1.45;word-break:keep-all;margin:0 0 6px}
+#helpContent p{margin:0;color:#52676d;line-height:1.45}
+#helpContent a.urgent{background:#ac253b}
+
+#panelGrip{display:grid;place-items:center;flex:none;align-self:center;width:min(152px,100%);position:relative;height:32px;color:#5f7977;touch-action:none;cursor:grab;user-select:none;-webkit-tap-highlight-color:transparent}
+/* Extend the hit area toward the map, away from the controls below. */
+main:not(.full) #panelGrip::before{content:"";position:absolute;inset:-12px 0 0}
+#panelGrip svg{width:28px;height:12px;stroke-width:2;pointer-events:none}
+#panelGrip:hover,#panelGrip:focus-visible{color:#006858}
+#panelGrip:active{cursor:grabbing;color:#006858}
+#panelGrip:focus-visible{outline:2px solid #006858;outline-offset:-3px}
+@media(max-width:760px) and (min-height:611px){
+ main.dragging:not(.folded){grid-template-rows:var(--split) minmax(0,1fr);transition:none;overflow:hidden}
+ main.dragging:not(.folded) #area{grid-area:1/1/3/2;visibility:visible;pointer-events:none}
+ main.dragging:not(.folded) aside{grid-area:2/1/3/2;background:white;overflow:hidden;box-shadow:0 -4px 16px #102e391a}
+}
+.folded #panelGrip,main:not(.folded) #togglePanel{display:none}
+main.full #area{visibility:hidden}
+main.full:not(.folded) aside{grid-area:1/1/-1/-1;background:white;box-shadow:none;min-height:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+main.full #facilities{width:min(100%,760px);align-self:center}
+main.full #helpBody{padding:clamp(14px,3vh,28px) clamp(16px,4vw,32px)}
+main.full .helpPhrase{font-size:clamp(29px,min(8.7vw,5.8dvh),52px);line-height:1.43;letter-spacing:-.035em;padding:clamp(18px,4vw,32px);text-wrap:balance}
+main.full #helpContent{gap:14px}
+main.full #helpContent .helpAction{min-height:52px}
+@media(min-width:761px) and (min-height:611px){
+ main.full #area{grid-area:1/2}
+ main.full{grid-template-rows:minmax(0,1fr)}
+}
+@media(max-width:760px),(max-height:610px){
+ main.full #area{grid-area:1/1}
+ main:not(.folded) #browse .intro{padding-top:0}
+}
+@media(max-height:610px){
+ main.full{height:calc(100dvh - 72px);grid-template-rows:minmax(0,1fr) 0}
+ main.full #helpBody{padding-block:8px}
+ main.full #helpTitle{font-size:18px;margin-bottom:6px}
+ main.full #helpContent{gap:7px}
+ main.full .helpPhrase{font-size:24px;padding:12px}
+}
+@media(max-width:760px) and (max-height:610px){main.full{height:calc(100dvh - 57px)}}
 </style>
-<header><div class="mark"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM12 6v8m-3-5h6"/></svg></div><strong></strong><small></small><div class="lang push"><button id="en">EN</button><button id="ko">한국어</button></div></header>
-<div id="loading" role="status">Loading places… · 시설 정보 불러오는 중</div><main class="folded"><aside><button id="togglePanel" aria-controls="facilities" aria-expanded="false"><svg class="listIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg><svg class="arrowIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span></span></button><div id="facilities"><div id="browse"><div class="intro"><button id="allCategories" class="row" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button><h1></h1><label class="row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" autocomplete="off" enterkeyhint="search"></label></div><div class="chips"></div><div id="meta"></div><div id="list"></div><footer class="row"><span id="foot"></span><button class="push" id="info"></button></footer></div>
+<header><div class="mark"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM12 6v8m-3-5h6"/></svg></div><strong></strong><small></small><button id="help" class="push row" aria-controls="helpView" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4v-.4"/></svg><span>Help Me</span></button><div class="lang"><button id="en">EN</button><button id="ko">한국어</button></div></header>
+<div id="loading" role="status">Loading places… · 시설 정보 불러오는 중</div><main class="folded"><aside><button id="togglePanel" aria-controls="facilities" aria-expanded="false"><svg class="listIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg><span></span></button><button id="panelGrip" aria-controls="facilities"><svg aria-hidden="true" viewBox="0 0 28 12"><path d="M2 2H26M2 6H26M2 10H26"/></svg></button><div id="facilities">
+<section id="helpView" hidden aria-labelledby="helpTitle">
+<button class="row" id="helpBack"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button>
+<div id="helpBody"><h2 id="helpTitle" tabindex="-1"></h2><div id="helpContent"></div></div>
+</section><div id="browse"><div class="intro"><button id="allCategories" class="row" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button><h1></h1><label class="row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" autocomplete="off" enterkeyhint="search"></label></div><div class="chips"></div><div id="list"></div><footer class="row"><span id="foot" role="status" aria-live="polite"></span><button class="push" id="info"></button></footer></div>
 <section id="placeView" hidden aria-labelledby="placeName">
 <div class="placeBar"><button class="row" id="backList"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button>
 <button id="sharePlace" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg><span aria-live="polite"></span></button></div>
@@ -316,12 +375,39 @@ function visible([x,y],box){
   const pt=map.project([x,y]), el=map.getContainer();
   return pt.x>=0 && pt.x<el.clientWidth && pt.y>=0 && pt.y<el.clientHeight;
 }
+let areas=[],resultCount=0,previousCenter=null,centerArea=null;
+function inRing(x,y,ring){
+  let inside=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const [ax,ay]=ring[j], [bx,by]=ring[i];
+    if((ay>y)!==(by>y) && x<ax+(bx-ax)*(y-ay)/(by-ay))inside=!inside;
+  }
+  return inside;
+}
+function districtAt(lng,lat){
+  const x=(lng-127)*1e6,y=(lat-37)*1e6;
+  return areas.find(([w,s,e,n,ko,en,rings])=>x>=w&&x<=e&&y>=s&&y<=n &&
+    inRing(x,y,rings[0])&&!rings.slice(1).some(hole=>inRing(x,y,hole)));
+}
+function updateFooter(changed){
+  const c=ready?map.getCenter?.():null;
+  const x=c?.lng??overview.x,y=c?.lat??overview.y;
+  if(!previousCenter||x!==previousCenter.x||y!==previousCenter.y){
+    previousCenter={x,y};
+    centerArea=districtAt(x,y);
+  }
+  const name=centerArea?centerArea[kr?4:5]:'';
+  const count=atMenu()?'':failed?t('Search failed','검색 실패'):pending?t('Searching…','검색 중…'):
+    changed?'':resultCount+t(resultCount===1?' place':' places','곳');
+  const foot=$('#foot'), line=[name,count].filter(Boolean).join(' · ');
+  if(foot.textContent!==line)foot.textContent=line;
+  foot.title=line;
+}
 function updateRedo(){
   const changed=lastView && viewBox().some((v,i)=>Math.abs(v-lastView[i])>1e-7);
   redo.hidden=atMenu()||!(changed||failed||pending);
   redo.disabled=pending;
-  const meta=$('#meta');
-  if(meta.dataset.summary)meta.textContent=(failed?t('Search failed · ','검색 실패 · '):redo.hidden?t('This area · ','현재 영역 · '):t('Last search · ','이전 검색 · '))+meta.dataset.summary;
+  updateFooter(changed);
   $('#redo span').textContent=pending?t('Searching…','검색 중…'):failed?t('Retry search','다시 시도'):t('Search this area','이 지역에서 다시 검색');
 }
 function fetchTile(file){
@@ -425,7 +511,74 @@ function syncPinSize(){
   root.classList.toggle('compact',size<24);
 }
 let savedListTop=0, savedGridTop=0, currentIds=[];
+let helpStep=null,wasFolded=false,wasFull=false,topicsFull=false;
+const helpCases=[
+  ["I feel sick","몸이 아파요","몸이 아파요. 병원에 갈 수 있게 도와주세요.","Please help me get to a hospital.","M9 4h6v5h5v6h-5v5H9v-5H4V9h5Z","hospital",119],
+  ["I need the police","경찰 도움이 필요해요","경찰의 도움이 필요해요. 112에 신고해 주세요.","Please call the police for me.","M12 3 4 6v5q0 6 8 10 8-4 8-10V6Z M9 12l2 2 4-5","police",112],
+  ["I lost my group","일행을 놓쳤어요","일행을 놓쳤어요. 일행에게 연락할 수 있게 도와주세요.","Please help me contact my group.","M15 20v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a3 3 0 0 1 0 6m1 4q4 1 4 6","home"],
+  ["I lost something","물건을 잃어버렸어요","물건을 잃어버렸어요. 분실물 접수처가 어디인가요?","Where can I report a lost item?","M4 8h16v12H4ZM9 8V6a3 3 0 0 1 6 0v2M4 13h16m-8-1v3","police"]
+];
+function hideHelp(){
+  helpStep=null;
+  $('#facilities').classList.remove('helpOpen');
+  $('#helpView').hidden=true;
+  $('#helpContent').replaceChildren();
+  $('#help').setAttribute('aria-expanded','false');
+}
+function closeHelp(){
+  hideHelp();
+  setFull(wasFull);
+  if(wasFolded)foldPanel(true);
+  $('#help').focus({preventScroll:true});
+}
+function openHelp(step=-1){
+  if(helpStep===null){
+    wasFull=topicsFull=layout.classList.contains('full');
+    wasFolded=layout.classList.contains('folded');
+    if(wasFolded)foldPanel(false);
+  }
+  if(step>=0 && helpStep===-1)topicsFull=layout.classList.contains('full');
+  setFull(step>=0||topicsFull);
+  helpStep=step;
+  $('#facilities').classList.add('helpOpen');
+  $('#helpView').hidden=false;
+  $('#help').setAttribute('aria-expanded','true');
+  renderHelp();
+  $('#helpBody').scrollTop=0;
+  $('#helpTitle').focus({preventScroll:true});
+}
+function renderHelp(){
+  $('#help span').textContent=t('Help Me','도움 요청');
+  if(helpStep===null)return;
+  const card=helpCases[helpStep],body=$('#helpContent');
+  $('#helpBack span').textContent=card?t('Help topics','상황 선택'):t('Back','돌아가기');
+  $('#helpTitle').textContent=card?t(card[0],card[1]):t('How can we help?','어떤 도움이 필요하세요?');
+  if(!card){
+    body.innerHTML='<div class="helpNumbers"><a href="tel:119">119<small>'+t('Ambulance / Fire','구급 · 화재')+'</small></a><a href="tel:112">112<small>'+t('Police','경찰')+'</small></a></div>'+
+      helpCases.map((c,i)=>'<button class="helpOption" data-case="'+i+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+c[4]+'"/></svg>'+t(c[0],c[1])+'</button>').join('');
+    document.querySelectorAll('.helpOption').forEach(b=>b.onclick=()=>openHelp(+b.dataset.case));
+    return;
+  }
+  const [,,,translation,,target,number]=card;
+  body.innerHTML='<p>'+t('Show this to someone nearby','주변 사람에게 이 문장을 보여주세요')+'</p><div class="helpPhrase" lang="ko">'+card[2]+'</div>'+
+    (kr?'':'<p>'+translation+'</p>')+
+    (number?'<a class="helpAction urgent" href="tel:'+number+'">'+icon(8)+(number===119?t('Emergency · Call 119','응급 전화 119'):t('Call police · 112','경찰 신고 112'))+'</a>':'');
+  const id=categories.indexOf(target);
+  if(target!=='home'&&id<0)return;
+  const b=document.createElement('button');b.className='helpAction';
+  b.textContent=target==='home'?local(config.home):target==='hospital'?t('Show hospitals on map','지도에서 병원 보기'):t('Show police stations on map','지도에서 경찰서 보기');
+  b.onclick=()=>{
+    if(target==='home'){ $('#home').onclick();return }
+    hideHelp();setFull(false);clearIncoming();resetWalk();selectCategory(id);
+  };
+  body.append(b);
+}
+$('#help').onclick=()=>helpStep===null?openHelp():closeHelp();
+$('#helpBack').onclick=()=>helpStep===-1?closeHelp():openHelp();
+$('#helpView').onkeydown=e=>{if(e.key==='Escape')$('#helpBack').onclick()};
 function show(i){
+  setFull(false);
+  if(helpStep!==null)hideHelp();
   if(chosenShared && chosen>=0 && chosen!==i)clearIncoming();
   if(i!==chosen)resetWalk();
   cancelQuery();
@@ -610,7 +763,8 @@ function walkPanel(i){
   warning.className='trialWarning';
   const credit=add('a','© OpenStreetMap contributors · ODbL');
   credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener';
-  $('#placeDetail .address').before(panel);
+  if(i===0)$('#placeDetail').append(panel);
+else $('#placeDetail .address').before(panel);
 }
 
 function mapsPlace(p){
@@ -646,6 +800,7 @@ $('#info').onclick=()=>{
  add('h2',t('About this guide','지도 안내'));
  add('p',local(config.about));
  add('p',t('Distance is calculated on your device. Google Maps opens separately.','거리 계산은 기기에서 처리해요. 구글 지도는 별도로 열려요.'));
+ if(config.districts)add('p',t('Map center · Seoul boundaries (Oct 2026), extracted and rounded. Counts cover the searched map view.','지도 중심 행정동 · 2026년 10월 서울 경계를 추출하고 좌표를 반올림했어요. 시설 수는 검색한 지도 범위 기준이에요.'));
  for(const [name,url] of config.sources){
    const a=document.createElement('a');
    a.href=url;a.target='_blank';a.rel='noopener';a.textContent=name+' ↗';
@@ -677,12 +832,25 @@ for(const offset of [0,41,-41,82,-82,123,-123]){
 used.push([x,y]);b.style.left=x+'px';b.style.top=y+'px';a.append(b)}
 }}
 const togglePanel=$('#togglePanel'), layout=$('main');
+const grip=$('#panelGrip');
+function setFull(full){
+  layout.classList.toggle('full',full);
+  $('#area').inert=full;
+  panelLabel();
+}
 function panelLabel(){
+  const full=layout.classList.contains('full');
+  const label=full?t('Show map','지도 함께 보기'):t('Expand panel','목록 크게 보기');
+  grip.setAttribute('aria-label',label);
+  grip.title=label+t(' · Drag up or down',' · 위아래로 드래그');
+  grip.setAttribute('aria-expanded',String(full));
   const folded=layout.classList.contains('folded');
   togglePanel.setAttribute('aria-expanded',String(!folded));
-  togglePanel.querySelector('span').textContent=folded?(chosen>=0?t('Details','상세'):t('List','목록')):t('Expand map','지도 넓게 보기');
+  togglePanel.querySelector('span').textContent=chosen>=0?t('Details','상세'):t('List','목록');
 }
 function foldPanel(folded){
+  if(folded)setFull(false);
+  if(folded && helpStep!==null)hideHelp();
   if(folded && chosen<0){
     savedListTop=$('#list').scrollTop;
     savedGridTop=$('.chips').scrollTop;
@@ -695,24 +863,60 @@ function foldPanel(folded){
   panelLabel();
   if(restored)remember();
 }
-let swipeStart=null, swiped=false;
-togglePanel.onpointerdown=e=>{
-  if(!e.isPrimary || e.button!==0)return;
-  swiped=false;
-  swipeStart=e.clientY;
-  togglePanel.setPointerCapture(e.pointerId);
+function panelControl(button,onTap){
+  let start=null,dragged=false,split=null;
+  function endDrag(){
+    start=null;
+    if(split===null)return;
+    split=null;
+    layout.classList.remove('dragging');
+    layout.style.removeProperty('--split');
+  }
+  button.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    dragged=false;
+    start=e.clientY;
+    if(button===grip && window.matchMedia?.('(max-width:760px) and (min-height:611px)').matches){
+      split=grip.getBoundingClientRect().top-layout.getBoundingClientRect().top;
+    }
+    button.setPointerCapture(e.pointerId);
+  };
+  button.onpointermove=e=>{
+    if(!e.isPrimary||start===null||split===null)return;
+    const dy=e.clientY-start;
+    if(!dragged && Math.abs(dy)<6)return;
+    dragged=true;
+    const top=Math.min(layout.clientHeight-grip.offsetHeight,Math.max(0,split+dy));
+    layout.style.setProperty('--split',top+'px');
+    layout.classList.add('dragging');
+  };
+  button.onpointercancel=button.onlostpointercapture=endDrag;
+  button.onpointerup=e=>{
+    if(!e.isPrimary||start===null)return;
+    const dy=e.clientY-start;
+    endDrag();
+    if(Math.abs(dy)<25)return;
+    dragged=true;
+    if(dy<0){
+      if(layout.classList.contains('folded'))foldPanel(false);
+      else setFull(true);
+    }else if(layout.classList.contains('full'))setFull(false);
+    else foldPanel(true);
+  };
+  button.onclick=e=>{
+    if(!dragged||e.detail===0)onTap();
+    dragged=false;
+  };
+}
+grip.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown','Escape'].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='ArrowUp')setFull(true);
+  else if(layout.classList.contains('full'))setFull(false);
+  else {foldPanel(true);togglePanel.focus({preventScroll:true})}
 };
-togglePanel.onpointercancel=()=>{swipeStart=null};
-togglePanel.onpointerup=e=>{
-  if(!e.isPrimary || swipeStart===null)return;
-  const dy=e.clientY-swipeStart;
-  swipeStart=null;
-  if(Math.abs(dy)>25){swiped=true;foldPanel(dy>0)}
-};
-togglePanel.onclick=e=>{
-  if(!swiped || e.detail===0)foldPanel(!layout.classList.contains('folded'));
-  swiped=false;
-};
+panelControl(togglePanel,()=>foldPanel(!layout.classList.contains('folded')));
+panelControl(grip,()=>setFull(!layout.classList.contains('full')));
 new ResizeObserver(()=>{if(map)map.resize();if(!ready)draw(currentIds);updateRedo()}).observe($('#area'));
 function atMenu(){return category===-1 && !$('#search').value.trim()}
 function selectCategory(next){
@@ -733,7 +937,7 @@ function selectCategory(next){
 }
 $('#allCategories').onclick=()=>selectCategory(-1);
 $('#browse').onkeydown=e=>{if(e.key==='Escape'&&!atMenu()){e.preventDefault();selectCategory(-1)}};
-function render(){panelLabel();updateRedo();document.documentElement.lang=kr?'ko':'en';$('#en').className=kr?'':'on';$('#ko').className=kr?'on':'';$('#home').innerHTML=categoryIcon(places[0][0])+htmlLabel(config.home);$('#gps').innerHTML=icon(5)+t('My location','내 위치');$('#home').className=user?'':'on';$('#gps').className=user?'on':'';$('#foot').textContent=local(config.area);$('#info').textContent=t('Guide & sources','안내 및 출처');
+function render(){renderHelp();panelLabel();updateRedo();document.documentElement.lang=kr?'ko':'en';$('#en').className=kr?'':'on';$('#ko').className=kr?'on':'';$('#home').innerHTML=categoryIcon(places[0][0])+htmlLabel(config.home);$('#gps').innerHTML=icon(5)+t('My location','내 위치');$('#home').className=user?'':'on';$('#gps').className=user?'on':'';$('#info').textContent=t('Guide & sources','안내 및 출처');
 const menu=atMenu();
 const query=$('#search').value.trim();
 const title=category>=0?cat(category):t('All places','전체 시설');
@@ -744,7 +948,7 @@ $('h1').textContent=t('Choose a category','시설 분류 선택');
 $('#search').placeholder=category>=0?t('Search this category','선택 분류 내 이름·주소·초성 검색'):t('Search this area by name or address','이 지역의 시설명·주소·초성 검색');
 $('#search').setAttribute('aria-label',$('#search').placeholder);
 $('.chips').hidden=!menu;
-$('#meta').hidden=$('#list').hidden=menu;
+$('#list').hidden=menu;
 if(menu){
   const grid='<div class="ico" style="--c:#516876"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></div>';
   $('.chips').innerHTML=[...categories.keys(),-2].map(i=>'<button data-id="'+i+'">'+(i<0?grid+t('All places','전체 시설'):badge(i)+cat(i))+'</button>').join('');
@@ -753,12 +957,11 @@ if(menu){
 const matches=menu?[]:matchingPlaces(query);
 const ids=matches.slice(0,resultLimit);
 const remaining=matches.length-ids.length;
-const count=remaining?t('Showing '+ids.length+' of '+matches.length,matches.length+'곳 중 '+ids.length+'곳 표시'):ids.length+t(' places','곳');
-$('#meta').dataset.summary=count;
+resultCount=matches.length;
 updateRedo();
-$('#list').innerHTML=menu?'':ids.map(i=>{let p=places[i];return '<button data-p="'+i+'" class="place '+(i===chosen?'selected':'')+'">'+badge(p[0])+'<span><b>'+nameOf(p)+'</b><small>'+p[kr?1:2]+'</small></span>'+icon(6)+'</button>'}).join('')||'<div class="empty">'+t('No matching places in this area. Move the map or zoom out and search again.','이 지역에 일치하는 시설이 없어요. 지도를 옮기거나 축소한 뒤 다시 검색해 보세요.')+'</div>';
-if(!menu&&!ids.length&&(pending||failed)){
-  $('#list .empty').textContent=pending?t('Searching…','검색 중…'):t('Unable to load this area. Please retry.','지역 정보를 불러오지 못했어요. 다시 시도해 주세요.');
+$('#list').innerHTML=menu?'':ids.map(i=>{let p=places[i];return '<button data-p="'+i+'" class="place '+(i===chosen?'selected':'')+'">'+badge(p[0])+'<span><b>'+nameOf(p)+'</b><small>'+p[kr?1:2]+'</small></span>'+icon(6)+'</button>'}).join('');
+if(!menu&&!ids.length&&failed){
+  $('#list').innerHTML='<div class="empty">'+t('Unable to load this area. Please retry.','지역 정보를 불러오지 못했어요. 다시 시도해 주세요.')+'</div>';
 }
 if(remaining){
   const more=document.createElement('button');
@@ -778,11 +981,9 @@ document.querySelectorAll('.place').forEach(b=>b.onclick=()=>show(+b.dataset.p))
 $('#search').oninput=queueQuery;
 $('#search').oncompositionend=queueQuery;
 $('#home').onclick=()=>{
-  // Recenter only. Ignore late GPS callbacks without clearing an existing fix.
   ++gpsRequest;
   notice='';
-  status();
-  centerOn(originPoint);
+  show(0);
 };
 $('#gps').onclick=()=>{
   resetWalk();let n=++gpsRequest;notice=t('Locating…','위치 확인 중…');status();function fail(){if(n!==gpsRequest)return;user=null;notice=t('Location unavailable · Using ','위치 확인 불가 · 기준점 ')+local(config.home);render()}
@@ -802,6 +1003,11 @@ if(!opened){
   if(category!==-1)searchArea();else render();
 }
 restored=true;
+// Optional static boundaries. No location is sent to a geocoding service.
+if(config.districts)readJSON(config.districts).then(data=>{
+  if(!Array.isArray(data.areas))return;
+  areas=data.areas;previousCenter=null;updateRedo();
+}).catch(()=>{});
 window.addEventListener('pagehide',remember);
 document.addEventListener?.('visibilitychange',()=>{if(document.hidden)remember()});
 if(window.maplibregl)startMap();

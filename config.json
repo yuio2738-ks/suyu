@@ -8,6 +8,7 @@
     "destinations": ["suyu-3-center", "seoul-hyundai-hospital"]
   },
   "walkGraph": "./data/walk.json",
+  "districts": "./data/seoul-dong.json",
   "manifest": "./data/manifest.json",
   "home": {
     "en": "Suyu Church",
@@ -102,6 +103,9 @@
     "ko": "수유동성당 주변 일부 시설을 선별했어요. 영문명은 안내용 번역이며 좌표는 출입구와 다를 수 있어요. 실시간 운영 정보는 제공하지 않아요."
   },
   "sources": [
+    ["통계청 통계지리정보서비스 SGIS · 공공누리 제1유형", "https://sgis.kostat.go.kr/"],
+    ["가공 · vuski/admdongkor · 2026-10-01", "https://github.com/vuski/admdongkor/tree/master/ver20261001"],
+    ["행정동 경계 · CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
     [
       "강북구 보건소 · Hospitals",
       "https://www.gangbuk.go.kr/health/main/contents.do?menuNo=400176"
