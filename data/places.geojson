@@ -1,0 +1,332 @@
+{
+  "type": "FeatureCollection",
+  "name": "Suyu Guide",
+  "schemaVersion": 1,
+  "referenceId": "suyu-church",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "suyu-church",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.0220147,
+          37.64245716
+        ]
+      },
+      "properties": {
+        "category": "church",
+        "name": {
+          "ko": "수유동성당",
+          "en": "Suyudong Catholic Church"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 삼각산로 165",
+          "en": "165 Samgaksan-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": "02-999-9701",
+        "openingHours": null,
+        "sourceUrl": "https://maria.catholic.or.kr/web/addr/catholicInfo.asp?code=201000157&gubun=4",
+        "coordinateSourceUrl": "https://findby.co.kr/",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "daehan-hospital",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.0226914,
+          37.6354747
+        ]
+      },
+      "properties": {
+        "category": "hospital",
+        "name": {
+          "ko": "대한병원",
+          "en": "Daehan Hospital"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 도봉로 301",
+          "en": "301 Dobong-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": "02-903-3231",
+        "openingHours": null,
+        "sourceUrl": "https://www.gangbuk.go.kr/health/main/contents.do?menuNo=400176",
+        "coordinateSourceUrl": "https://findby.co.kr/",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "seoul-hyundai-hospital",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.0285199,
+          37.6402555
+        ]
+      },
+      "properties": {
+        "category": "hospital",
+        "name": {
+          "ko": "서울현대병원",
+          "en": "Seoul Hyundai Hospital"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 도봉로 374",
+          "en": "374 Dobong-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": "02-994-1156",
+        "openingHours": null,
+        "sourceUrl": "https://www.gangbuk.go.kr/health/main/contents.do?menuNo=400176",
+        "coordinateSourceUrl": "https://findby.co.kr/",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "songdo-pharmacy",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.025789,
+          37.638526
+        ]
+      },
+      "properties": {
+        "category": "pharmacy",
+        "name": {
+          "ko": "송도약국",
+          "en": "Songdo Pharmacy"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 도봉로 343",
+          "en": "343 Dobong-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": "02-908-4270",
+        "openingHours": null,
+        "sourceUrl": "https://ffy.purpleo.co.kr/view/1520",
+        "coordinateSourceUrl": "https://findby.co.kr/",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lala-onnuri-pharmacy",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.0229467,
+          37.6349587
+        ]
+      },
+      "properties": {
+        "category": "pharmacy",
+        "name": {
+          "ko": "라라온누리약국",
+          "en": "Lala Onnuri Pharmacy"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 도봉로 295",
+          "en": "295 Dobong-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": null,
+        "openingHours": null,
+        "sourceUrl": "https://amt.purpleo.kr/article/23776",
+        "coordinateSourceUrl": "https://findby.co.kr/",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "suyu-3-police",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.0266087,
+          37.6443351
+        ]
+      },
+      "properties": {
+        "category": "police",
+        "name": {
+          "ko": "수유3파출소",
+          "en": "Suyu 3 Police Box"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 한천로150길 76",
+          "en": "76 Hancheon-ro 150-gil, Gangbuk-gu, Seoul"
+        },
+        "phone": "02-944-4805",
+        "openingHours": null,
+        "sourceUrl": "https://www.data.go.kr/data/15077036/fileData.do",
+        "coordinateSourceUrl": "https://findby.co.kr/",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "suyu-2-police",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.0171276,
+          37.640932
+        ]
+      },
+      "properties": {
+        "category": "police",
+        "name": {
+          "ko": "수유2파출소",
+          "en": "Suyu 2 Police Box"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 삼각산로 115",
+          "en": "115 Samgaksan-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": "02-944-4804",
+        "openingHours": null,
+        "sourceUrl": "https://www.data.go.kr/data/15077036/fileData.do",
+        "coordinateSourceUrl": "https://findby.co.kr/",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "suyu-station",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.02537,
+          37.63773
+        ]
+      },
+      "properties": {
+        "category": "metro",
+        "name": {
+          "ko": "수유역 · 4호선",
+          "en": "Suyu Station · Line 4"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 도봉로 지하 338",
+          "en": "338 Dobong-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": null,
+        "openingHours": null,
+        "sourceUrl": "https://k-raildex.com/stations/stn-suyu/",
+        "coordinateSourceUrl": null,
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "suyu-2-center",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.019888,
+          37.644643
+        ]
+      },
+      "properties": {
+        "category": "public_office",
+        "name": {
+          "ko": "수유2동 주민센터",
+          "en": "Suyu 2 Community Center"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 한천로 1117",
+          "en": "1117 Hancheon-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": "02-3778-4702",
+        "openingHours": null,
+        "sourceUrl": "https://gangbuk.go.kr/dong/main/contents.do?dongCd=10&menuNo=600175",
+        "coordinateSourceUrl": "https://megojigo.com/bbs/board.php?bo_table=evcharging&wr_id=52864",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "suyu-3-center",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.023073,
+          37.638704
+        ]
+      },
+      "properties": {
+        "category": "public_office",
+        "name": {
+          "ko": "수유3동 주민센터",
+          "en": "Suyu 3 Community Center"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 노해로 36",
+          "en": "36 Nohae-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": "02-3778-4757",
+        "openingHours": null,
+        "sourceUrl": "https://gangbuk.go.kr/dong/main/contents.do?dongCd=11&menuNo=600192",
+        "coordinateSourceUrl": "https://jusoga.com/b/1130510300102230008008871/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EA%B0%95%EB%B6%81%EA%B5%AC-%EB%85%B8%ED%95%B4%EB%A1%9C-36-%EC%88%98%EC%9C%A0%EB%8F%99",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gs25-suyu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.02689,
+          37.640124
+        ]
+      },
+      "properties": {
+        "category": "convenience_store",
+        "name": {
+          "ko": "GS25 수유점",
+          "en": "GS25 Suyu"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 한천로 1038, 1층",
+          "en": "1F, 1038 Hancheon-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": null,
+        "openingHours": null,
+        "sourceUrl": "https://oncorner.co.kr/s/ovfheaqetrsq",
+        "coordinateSourceUrl": "https://jusoga.com/b/1130510300101740017006653/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EA%B0%95%EB%B6%81%EA%B5%AC-%ED%95%9C%EC%B2%9C%EB%A1%9C-1038-%EC%88%98%EC%9C%A0%EB%8F%99",
+        "locationAccuracy": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cu-episode-suyu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.02353,
+          37.63693
+        ]
+      },
+      "properties": {
+        "category": "convenience_store",
+        "name": {
+          "ko": "CU 에피소드수유점",
+          "en": "CU Episode Suyu"
+        },
+        "address": {
+          "ko": "서울특별시 강북구 도봉로 315, 1층 108호",
+          "en": "Unit 108, 315 Dobong-ro, Gangbuk-gu, Seoul"
+        },
+        "phone": null,
+        "openingHours": null,
+        "sourceUrl": "https://www.daangn.com/kr/local-profile/cu-%EC%97%90%ED%94%BC%EC%86%8C%EB%93%9C%EC%88%98%EC%9C%A0%EC%A0%90-u61sfazd2egg/",
+        "coordinateSourceUrl": "https://salonking.net/salons/s/526986/",
+        "locationAccuracy": "approximate"
+      }
+    }
+  ]
+}

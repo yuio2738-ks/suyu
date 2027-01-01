@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.seoul-api-key
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
