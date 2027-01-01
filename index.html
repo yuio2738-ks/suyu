@@ -179,6 +179,62 @@ main.full #helpContent .helpAction{min-height:52px}
 .userPin.directed::before{content:"";position:absolute;width:18px;height:14px;top:-20px;left:50%;background:#0953bd;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);transform-origin:50% 28.5px;transform:translateX(-50%) rotate(var(--heading));pointer-events:none}
 .tools #resume[hidden]{display:none}
 .tools #resume{padding:10px;color:#006858}
+/* Readability: 16px body (17px Korean), 13px minimum for our own text, 44px touch targets.
+   System fonts only: nothing extra to download on a crowded network. */
+body{font:16px/1.5 system-ui,-apple-system,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif}
+html[lang=ko] body{font-size:17px;word-break:keep-all;overflow-wrap:break-word}
+button{line-height:1.3}
+#help{min-height:44px;border-radius:22px;font-size:15px}
+.lang button{min-width:44px;min-height:44px;font-size:15px}
+.lang{padding:0}
+#area .tools button{min-height:44px;font-size:15px;padding:0 14px}
+#area .tools #resume{width:44px;padding:0}
+#area .tools svg{width:18px;height:18px}
+#map .maplibregl-ctrl-group button{width:44px;height:44px}
+#redo{min-height:44px;font-size:15px;top:72px}
+#state{font-size:13px}
+#area .pin span{font-size:14px}
+#browse label{min-height:48px;padding:0 14px;color:#4a5f66}
+#search{min-height:46px;font-size:17px}
+#search::placeholder{color:#566b71;opacity:1}
+#allCategories{min-height:44px;font-size:17px}
+#browse .chips button{min-height:52px;font-size:16px;line-height:1.25}
+#browse footer{font-size:14px;padding-block:0;color:#4a5f66}
+#info{min-height:44px}
+.place b{font-size:17px;line-height:1.35;letter-spacing:0}
+.place small,dialog small{font-size:15px;margin-top:2px;color:#4a5f66}
+.place em{margin-left:auto;flex:none;font-style:normal;font-weight:600;font-size:15px;color:#006858}
+.place em+svg{margin-left:0}
+.place>svg{color:#5f7477}
+.empty{font-size:16px}
+.nearNote{padding:6px 16px 14px;border-bottom:1px solid #e8eeee}
+.nearNote p{margin:0}
+.nearNote button{min-height:44px;margin-top:10px;padding:0 18px;border-radius:22px;background:#e5f4ef;color:#005f4d;font-weight:600;font-size:16px}
+#backList,#helpBack{font-size:16px}
+#sharePlace{min-height:44px;font-size:16px}
+#placeDetail h2{font-size:24px;letter-spacing:-.3px}
+#placeDetail small{font-size:15px;color:#4a5f66}
+#placeDetail .address{font-size:17px}
+#copy{min-width:44px;min-height:44px;display:grid;place-items:center;margin:-6px -6px 0 6px}
+#placeDetail .phone{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:#e5f4ef;color:#005f4d;font-size:20px;font-weight:700;text-decoration:none}
+#placeDetail .actions>*{min-height:48px;font-size:16px}
+#taxi{min-height:52px;font-size:17px}
+#placeDetail>a:not(.phone){display:inline-flex;align-items:center;min-height:44px}
+#walk,#walk small,#walk a{font-size:15px}
+#walk strong{font-size:18px}
+#walk small{color:#35506f}
+#walk button{min-height:44px;font-size:16px}
+#walk .options button{font-size:15px}
+#walk .options span{font-size:14px}
+#walk .trialWarning{color:#6f370a}
+#walk a{display:inline-flex;align-items:center;min-height:44px}
+.helpOption{font-size:17px}
+.helpNumbers small{font-size:15px}
+#close{width:44px;height:44px}
+#detail a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){#redo{top:62px}.place{padding:12px 16px}}
+@media(max-width:360px){#browse .chips button{font-size:14px;gap:6px;padding:6px}}
+@media(max-width:420px){.lang button{padding:0 8px}#help{font-size:14px;padding:0 10px}.lang button{font-size:14px}}
 </style>
 <header><div class="mark"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM12 6v8m-3-5h6"/></svg></div><strong></strong><small></small><button id="help" class="push row" aria-controls="helpView" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4v-.4"/></svg><span>Help Me</span></button><div class="lang"><button id="en">EN</button><button id="ko">한국어</button></div></header>
 <div id="loading" role="status">Loading places… · 시설 정보 불러오는 중<a href="./offline.html">Help Me · 성당 주소 및 도움 요청</a></div><main class="folded"><aside><button id="togglePanel" aria-controls="facilities" aria-expanded="false"><svg class="listIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg><span></span></button><button id="panelGrip" aria-controls="facilities"><svg aria-hidden="true" viewBox="0 0 28 12"><path d="M2 2H26M2 6H26M2 10H26"/></svg></button><div id="facilities">
@@ -323,7 +379,7 @@ const saved=readSetting('sessionStorage','view')||{};
 const incoming=new URL(document.baseURI).searchParams.get('place');
 let kr=(['en','ko'].includes(lang)?lang:config.defaultLanguage)==='ko',category=-1,chosen=-1,user=null,map,markers=[],ready=false,notice='',gpsRequest=0;
 const t=(e,k)=>kr?k:e,cat=i=>htmlLabel(config.categories[i].label),nameOf=p=>p[kr?2:1],coord=p=>[p[6],p[5]],originPoint=coord(places[0]),dialog=$('dialog');
-function distance(p){let [x,y]=user||originPoint;let r=Math.PI/180;return 12742000*Math.asin(Math.sqrt(Math.sin((p[5]-y)*r/2)**2+Math.cos(y*r)*Math.cos(p[5]*r)*Math.sin((p[6]-x)*r/2)**2))}
+function distance(p,[x,y]=user||originPoint){let r=Math.PI/180;return 12742000*Math.asin(Math.sqrt(Math.sin((p[5]-y)*r/2)**2+Math.cos(y*r)*Math.cos(p[5]*r)*Math.sin((p[6]-x)*r/2)**2))}
 function dist(p){let n=distance(p);return !user&&p===places[0]?t('Start','기준점'):n<1000?Math.round(n)+' m':(n/1000).toFixed(1)+' km'}
 const badge=i=>'<div class="ico" style="--c:'+colors[i]+'">'+categoryIcon(i)+'</div>';
 const batchSize=30;
@@ -449,7 +505,7 @@ function updateFooter(changed){
   }
   const name=centerArea?centerArea[kr?4:5]:'';
   const count=atMenu()?'':failed?t('Search failed','검색 실패'):pending?t('Searching…','검색 중…'):
-    changed?'':resultCount+t(resultCount===1?' place':' places','곳');
+    changed?'':!resultCount&&nearest?.ids.length?t('None in view','화면 안에 없음'):resultCount+t(resultCount===1?' place':' places','곳');
   const foot=$('#foot'), line=[name,count].filter(Boolean).join(' · ');
   if(foot.textContent!==line)foot.textContent=line;
   foot.title=line;
@@ -491,7 +547,7 @@ async function searchArea(){
     if(viewBox().some((v,i)=>Math.abs(v-box[i])>1e-7)){
       pending=false;lastView=box;failed=true;render();return;
     }
-    places=[places[0],...groups.flat()];
+    places=[places[0],...groups.flat()];nearest=null;
     scope=places.map((_,i)=>i).filter(i=>visible(coord(places[i]),box));
     lastView=box;
     chosen=-1;
@@ -503,10 +559,67 @@ async function searchArea(){
   pending=false;render();$('#list').scrollTop=0;
 }
 redo.onclick=()=>{chosen=-1;searchArea()};
-function matchingPlaces(query){
+function placeFilter(query){
   const matches=query && guideSearch.filter(query);
-  return scope.filter(i=>(category<0||places[i][0]===category) &&
-    (!matches || matches(fieldsFor(places[i]))));
+  return p=>(category<0||p[0]===category) && (!matches || matches(fieldsFor(p)));
+}
+function matchingPlaces(query){
+  const fits=placeFilter(query);
+  return scope.filter(i=>fits(places[i]));
+}
+// An empty map view must not read as "there is no hospital": list the closest
+// matches just outside it. Only places within nearbyMetres of the searched map centre
+// count, so searching another part of Seoul correctly finds nothing.
+// Tiles load nearest first and stop once nothing can be closer.
+const nearestCount=5, nearestTiles=12, nearbyMetres=config.noticeRadiusMeters;
+let nearest=null;
+async function findNearest(query,key){
+  const current=nearest={key,ids:[],loading:true};
+  const [w0,s0,e0,n0]=lastView,center=[(w0+e0)/2,(s0+n0)/2];
+  const matches=placeFilter(query),fits=p=>matches(p)&&distance(p,center)<=nearbyMetres;
+  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+  const away=([w,s,e,n],[x,y])=>distance({5:clamp(y,s,n),6:clamp(x,w,e)},[x,y]);
+  const tiles=manifest.tiles.filter(tile=>(category<0||tile.categories.includes(categories[category]))&&
+      away(tile.bbox,center)<=nearbyMetres)
+    .map(tile=>[away(tile.bbox,user||originPoint),tile.file]).sort((a,b)=>a[0]-b[0]).slice(0,nearestTiles);
+  const found=[places[0]].filter(fits);
+  await null; // render() calls this; never render again inside that call.
+  try{
+    for(const [metres,file] of tiles){
+      if(nearest!==current)return;
+      if(found.length>=nearestCount && metres>distance(found[nearestCount-1]))break;
+      found.push(...(await fetchTile(file)).filter(fits));
+      found.sort((a,b)=>distance(a)-distance(b));
+    }
+  }catch(error){
+    console.error(error);
+    if(nearest===current){nearest={key,ids:[],failed:true};render()}
+    return;
+  }
+  if(nearest!==current)return;
+  const ids=found.slice(0,nearestCount).map(p=>{
+    const i=places.findIndex(q=>q[9]===p[9]);
+    return i<0?places.push(p)-1:i;
+  });
+  nearest={key,ids};
+  render();
+}
+function returnToArea(){
+  pauseFollow();
+  if(!ready){
+    Object.assign(overview,defaultView);searchArea();remember();return;
+  }
+  map.once('moveend',()=>searchArea());
+  map.fitBounds(config.bounds,{padding:{top:67,left:28,right:28,bottom:48},duration:250,maxZoom:config.fitMaxZoom});
+}
+function showNearestOnMap(){
+  if(!ready||!nearest?.ids.length)return;
+  pauseFollow();
+  const points=[user||originPoint,...nearest.ids.map(i=>coord(places[i]))];
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  map.once('moveend',()=>searchArea()); // They are in view now: return to a normal result list.
+  map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],
+    {padding:{top:126,left:44,right:60,bottom:48},duration:250,maxZoom:config.fitMaxZoom});
 }
 let queryFrame=0;
 function cancelQuery(){
@@ -652,6 +765,15 @@ function show(i){
 }
 // Camera policy: fit once on startup. Only explicit location selections may pan.
 // Search, route layers, panel changes and future renderers must preserve the view.
+// One exception: opening the panel shrinks the map, so keepHomeClear() nudges it just
+// enough to keep a church pin that was visible from ending up under the buttons.
+let keepHome=false;
+function keepHomeClear(){
+  if(!keepHome||!ready||chosen>=0||layout.classList.contains('folded')||layout.classList.contains('full'))return;
+  const tools=$('.tools'),pin=map.project(originPoint);
+  const safe=Math.min(map.getContainer().clientHeight/2,tools.offsetTop+tools.offsetHeight+76);
+  if(pin.y<safe)map.panBy([0,pin.y-safe],{duration:0});
+}
 function centerOn(point){
   if(ready){
     map.stop();
@@ -830,7 +952,7 @@ if(i<0)return;
 shareLabel();
 $('#backList span').textContent=atMenu()?t('Categories','분류로'):t('Back to list','목록으로');
 let p=places[i],k=p[0],addr=p[3],query=encodeURIComponent(mapsPlace(p));
-$('#placeDetail').innerHTML='<div class="row">'+badge(k)+cat(k)+' · '+dist(p)+'</div><h2 id="placeName">'+nameOf(p)+'</h2>'+p[kr?1:2]+'<p class="address"><button id="copy" aria-label="'+t('Copy Korean address','한글 주소 복사')+'">'+icon(7)+'</button>'+(kr?addr:p[4])+'<small>'+(kr?p[4]:addr)+'</small></p>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+p[7]+'</a>':'')+'<button id="taxi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 6V3h6v3M3 12l3-6h12l3 6v6H3zM3 12h18M6 15h3m6 0h3M5 18v3m14-3v3"/></svg>'+t('Show taxi driver','택시 기사님께 보여주기')+'</button><div class="actions"><a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">'+t('Google Maps','구글 지도')+icon(9)+'</a>'+(p[7]?'<a href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+icon(8)+t('Call','전화')+'</a>':'')+'</div><small>'+t('Approximate pin · Header shows straight-line distance.','위치는 근사치이며 상단 거리는 직선거리예요.')+(config.categories[k].callAhead?t(' Call ahead to check availability.',' 방문 전에 운영 여부를 확인하세요.'):'')+'</small>';
+$('#placeDetail').innerHTML='<div class="row">'+badge(k)+cat(k)+' · '+dist(p)+'</div><h2 id="placeName">'+nameOf(p)+'</h2>'+p[kr?1:2]+'<p class="address"><button id="copy" aria-label="'+t('Copy Korean address','한글 주소 복사')+'">'+icon(7)+'</button>'+(kr?addr:p[4])+'<small>'+(kr?p[4]:addr)+'</small></p>'+(p[7]?'<a class="phone" aria-label="'+t('Call ','전화 ')+p[7]+'" href="tel:+82'+p[7].slice(1).replaceAll('-','')+'">'+icon(8)+p[7]+'</a>':'')+'<button id="taxi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 6V3h6v3M3 12l3-6h12l3 6v6H3zM3 12h18M6 15h3m6 0h3M5 18v3m14-3v3"/></svg>'+t('Show taxi driver','택시 기사님께 보여주기')+'</button><div class="actions"><a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">'+t('Google Maps','구글 지도')+icon(9)+'</a>'+'</div><small>'+t('Approximate pin · Header shows straight-line distance.','위치는 근사치이며 상단 거리는 직선거리예요.')+(config.categories[k].callAhead?t(' Call ahead to check availability.',' 방문 전에 운영 여부를 확인하세요.'):'')+'</small>';
 if(activeWalk){
   const link=$('#placeDetail .actions a.primary');
   link.href=directionsURL(activeWalk.gps?null:mapsPlace(places[0]),mapsPlace(p));
@@ -930,6 +1052,7 @@ function foldPanel(folded){
     savedListTop=$('#list').scrollTop;
     savedGridTop=$('.chips').scrollTop;
   }
+  if(layout.classList.contains('folded')&&!folded)keepHome=ready&&!tracking&&visible(originPoint);
   layout.classList.toggle('folded',folded);
   if(!folded && chosen<0){
     $('#list').scrollTop=savedListTop;
@@ -992,7 +1115,7 @@ grip.onkeydown=e=>{
 };
 panelControl(togglePanel,()=>foldPanel(!layout.classList.contains('folded')));
 panelControl(grip,()=>setFull(!layout.classList.contains('full')));
-new ResizeObserver(()=>{if(map)map.resize();if(!ready)draw(currentIds);updateRedo()}).observe($('#area'));
+new ResizeObserver(()=>{if(map){map.resize();keepHomeClear()}if(!ready)draw(currentIds);updateRedo()}).observe($('#area'));
 function atMenu(){return category===-1 && !$('#search').value.trim()}
 function selectCategory(next){
   cancelQuery();
@@ -1020,7 +1143,7 @@ $('#allCategories').hidden=menu;
 $('#allCategories span').textContent=t('Categories','분류')+'  /  '+title;
 $('h1').hidden=!menu;
 $('h1').textContent=t('Choose a category','시설 분류 선택');
-$('#search').placeholder=category>=0?t('Search this category','선택 분류 내 이름·주소·초성 검색'):t('Search this area by name or address','이 지역의 시설명·주소·초성 검색');
+$('#search').placeholder=category>=0?t('Search this category','이름·주소·초성 검색'):t('Search name or address','이름·주소·초성 검색');
 $('#search').setAttribute('aria-label',$('#search').placeholder);
 $('.chips').hidden=!menu;
 $('#list').hidden=menu;
@@ -1030,11 +1153,36 @@ if(menu){
   document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>selectCategory(+b.dataset.id));
 }
 const matches=menu?[]:matchingPlaces(query);
-const ids=matches.slice(0,resultLimit);
-const remaining=matches.length-ids.length;
+const outside=!menu&&!matches.length&&!pending&&!failed&&!!lastView;
+if(outside){
+  const key=JSON.stringify([category,query,user]);
+  if(nearest?.key!==key)findNearest(query,key);
+}
+const ids=outside?nearest.ids:matches.slice(0,resultLimit);
+const remaining=outside?0:matches.length-ids.length;
 resultCount=matches.length;
 updateRedo();
-$('#list').innerHTML=menu?'':ids.map(i=>{let p=places[i];return '<button data-p="'+i+'" class="place '+(i===chosen?'selected':'')+'">'+badge(p[0])+'<span><b>'+nameOf(p)+'</b><small>'+p[kr?1:2]+'</small></span>'+icon(6)+'</button>'}).join('');
+$('#list').innerHTML=menu?'':ids.map(i=>{let p=places[i];return '<button data-p="'+i+'" class="place '+(i===chosen?'selected':'')+'">'+badge(p[0])+'<span><b>'+nameOf(p)+'</b><small>'+p[kr?1:2]+'</small></span>'+(outside?'<em>'+dist(p)+'</em>':'')+icon(6)+'</button>'}).join('');
+if(outside){
+  const note=document.createElement('div');
+  note.className='nearNote';
+  const text=document.createElement('p');
+  text.textContent=nearest.loading?t('Looking for the nearest places…','가까운 곳을 찾는 중…'):
+    nearest.failed?t('Unable to load nearby places.','가까운 곳을 불러오지 못했어요.'):
+    !ids.length?(query?t('No matching places here.','이 주변에는 일치하는 곳이 없어요.'):t('No places here.','이 주변에는 등록된 곳이 없어요.'))+
+      t(' This guide covers ',' 안내 범위는 ')+local(config.area)+t('.','이에요.'):
+    t('None in this map view. Nearest to ','지금 보이는 지도에는 없어요. ')+
+      (user?t('you:','내 위치에서 가까운 순서예요.'):local(config.home)+t(':','에서 가까운 순서예요.'));
+  note.append(text);
+  if(!nearest.loading&&(ready||!ids.length)){
+    const button=document.createElement('button');
+    button.textContent=nearest.failed?t('Retry','다시 시도'):!ids.length?t('Go to the guide area','안내 지역으로 이동'):t('Show these on the map','지도에서 보기');
+    button.onclick=nearest.failed?()=>{nearest=null;render()}:ids.length?showNearestOnMap:returnToArea;
+    note.append(button);
+  }
+  $('#list').prepend(note);
+}
+if(!menu&&pending)$('#list').innerHTML='<div class="empty">'+t('Searching…','검색 중…')+'</div>';
 if(!menu&&!ids.length&&failed){
   $('#list').innerHTML='<div class="empty">'+t('Unable to load this area. Please retry.','지역 정보를 불러오지 못했어요. 다시 시도해 주세요.')+'</div>';
 }
@@ -1073,7 +1221,7 @@ function locationControls(){
   resume.setAttribute('aria-label',resume.title);
 }
 function pauseFollow(){
-  privateCenter=false;
+  privateCenter=keepHome=false;
   if(following){following=false;locationControls()}
 }
 function resumeFollow(){
