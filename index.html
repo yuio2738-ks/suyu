@@ -232,6 +232,22 @@ button{line-height:1.3}
 .helpNumbers small{font-size:15px}
 #close{width:44px;height:44px}
 #detail a{display:inline-flex;align-items:center;min-height:44px}
+/* Start screen: every category in two rows, then the nearest places. */
+/* The title is for screen readers only; the icons and search box speak for themselves. */
+#browse h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#browse .chips{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;gap:6px}
+#browse .chips [data-id]{flex-direction:column;justify-content:flex-start;gap:4px;min-height:62px;padding:3px 2px;border-color:transparent;text-align:center;font-size:14px;letter-spacing:-.2px;line-height:1.2}
+.nearHome{grid-column:1/-1}
+.nearHome>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.nearHome h2{margin:0;font-size:17px;line-height:1.3}
+.nearHome p{margin:0 0 8px;font-size:15px;color:#4a5f66}
+#browse #nearMe,#browse #retryStart{flex:none;min-height:44px;gap:6px;padding:0 13px;border:0;border-radius:22px;background:#e5f4ef;color:#005f4d;font-size:15px;white-space:nowrap}
+#browse .nearHome .place{display:flex;gap:12px;min-height:56px;padding:5px 2px;border:0;border-top:1px solid #e8eeee;border-radius:0;background:none;font-weight:400}
+#browse .nearHome .place svg{width:20px;height:20px}
+#browse .nearHome .place>svg{width:15px}
+#browse .nearHome .place small{margin-top:0}
+@media(max-width:374px){#browse .chips [data-id]{font-size:13px}}
+@media(max-width:340px){#browse .chips{grid-template-columns:repeat(2,minmax(0,1fr))}#browse .chips [data-id]{flex-direction:row;min-height:48px;padding:5px 7px;font-size:14px;text-align:left;align-items:center;border-color:#dfe9e7}#browse #nearMe{padding:0 10px;font-size:14px}}
 @media(max-width:760px){#redo{top:62px}.place{padding:12px 16px}}
 @media(max-width:360px){#browse .chips button{font-size:14px;gap:6px;padding:6px}}
 @media(max-width:420px){.lang button{padding:0 8px}#help{font-size:14px;padding:0 10px}.lang button{font-size:14px}}
@@ -306,6 +322,7 @@ function validateConfig(c){
     !c.categories.every(v=>label(v.id)&&localized(v.label)&&icons.has(v.icon)&&/^#[0-9a-f]{6}$/i.test(v.color))||
     !c.sources.every(([name,url])=>typeof name==='string'&&new URL(url).protocol==='https:'))
    throw Error('Invalid config.json');
+ if(c.start&&!(Array.isArray(c.start)&&c.start.every(id=>c.categories.some(v=>v.id===id))))throw Error('Invalid start categories');
 }
 function readPlaces(data,categories){
  if(data.type!=='FeatureCollection'||data.schemaVersion!==1)throw Error('Invalid dataset');
@@ -375,12 +392,12 @@ function writeSetting(store,key,value){
   try{window[store].setItem(storageKey+key,JSON.stringify(value))}catch{}
 }
 const lang=readSetting('localStorage','lang');
-const saved=readSetting('sessionStorage','view')||{};
+const savedView=readSetting('sessionStorage','view'),saved=savedView||{};
 const incoming=new URL(document.baseURI).searchParams.get('place');
 let kr=(['en','ko'].includes(lang)?lang:config.defaultLanguage)==='ko',category=-1,chosen=-1,user=null,map,markers=[],ready=false,notice='',gpsRequest=0;
 const t=(e,k)=>kr?k:e,cat=i=>htmlLabel(config.categories[i].label),nameOf=p=>p[kr?2:1],coord=p=>[p[6],p[5]],originPoint=coord(places[0]),dialog=$('dialog');
 function distance(p,[x,y]=user||originPoint){let r=Math.PI/180;return 12742000*Math.asin(Math.sqrt(Math.sin((p[5]-y)*r/2)**2+Math.cos(y*r)*Math.cos(p[5]*r)*Math.sin((p[6]-x)*r/2)**2))}
-function dist(p){let n=distance(p);return !user&&p===places[0]?t('Start','기준점'):n<1000?Math.round(n)+' m':(n/1000).toFixed(1)+' km'}
+function dist(p,from){let n=distance(p,from);return !user&&p===places[0]?t('Start','기준점'):n<1000?Math.round(n)+' m':(n/1000).toFixed(1)+' km'}
 const badge=i=>'<div class="ico" style="--c:'+colors[i]+'">'+categoryIcon(i)+'</div>';
 const batchSize=30;
 const indexes=new WeakMap();
@@ -417,7 +434,8 @@ function restore(){
     Object.assign(overview,{x:saved.x,y:saved.y,zoom:2**(saved.z-config.initialZoom)});
     overviewMoved=true;
   }
-  if(category!==-1)foldPanel(saved.folded===true);
+  // A tab without a saved session starts with the guide open; later loads keep their own state.
+  foldPanel(!!savedView&&saved.folded!==false);
 }
 let chosenShared=false,restored=false;
 function clearIncoming(){
@@ -571,6 +589,10 @@ function matchingPlaces(query){
 // matches just outside it. Only places within nearbyMetres of the searched map centre
 // count, so searching another part of Seoul correctly finds nothing.
 // Tiles load nearest first and stop once nothing can be closer.
+function placeIndex(p){
+  const i=places.findIndex(q=>q[9]===p[9]);
+  return i<0?places.push(p)-1:i;
+}
 const nearestCount=5, nearestTiles=12, nearbyMetres=config.noticeRadiusMeters;
 let nearest=null;
 async function findNearest(query,key){
@@ -597,12 +619,95 @@ async function findNearest(query,key){
     return;
   }
   if(nearest!==current)return;
-  const ids=found.slice(0,nearestCount).map(p=>{
-    const i=places.findIndex(q=>q[9]===p[9]);
-    return i<0?places.push(p)-1:i;
-  });
+  const ids=found.slice(0,nearestCount).map(placeIndex);
   nearest={key,ids};
   render();
+}
+// Start screen: the single nearest place of each common category, around the visitor
+// when they are inside the guide area and around the church otherwise.
+const startIds=(config.start||[]).map(id=>categories.indexOf(id));
+const menuOrder=[...startIds,...[...categories.keys()].filter(i=>!startIds.includes(i)),-2];
+let starters=null,fitStart=!savedView&&incoming===null;
+function farAway(){return !!user&&distance(places[0])>nearbyMetres}
+function startBase(){return user&&!farAway()?user:originPoint}
+async function findStarters(key){
+  const current=starters={key,places:starters?.places||[],loading:true};
+  const from=startBase(),best=new Map();
+  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+  const tiles=manifest.tiles.map(tile=>{
+    const [w,s,e,n]=tile.bbox;
+    return {file:tile.file,wanted:startIds.filter(i=>tile.categories.includes(categories[i])),
+      away:distance({5:clamp(from[1],s,n),6:clamp(from[0],w,e)},from)};
+  }).filter(tile=>tile.wanted.length).sort((a,b)=>a.away-b.away);
+  await null; // render() calls this; never render again inside that call.
+  try{
+    for(const {file,wanted,away} of tiles){
+      if(starters!==current)return;
+      // Skip a tile that cannot hold anything closer than what is already found.
+      if(wanted.every(i=>best.has(i)&&distance(best.get(i),from)<=away))continue;
+      for(const p of await fetchTile(file)){
+        if(!startIds.includes(p[0]))continue;
+        const known=best.get(p[0]);
+        if(!known||distance(p,from)<distance(known,from))best.set(p[0],p);
+      }
+    }
+  }catch(error){
+    console.error(error);
+    if(starters===current){starters={key,places:[],failed:true};render()}
+    return;
+  }
+  if(starters!==current)return;
+  starters={key,places:[...best.values()].sort((a,b)=>distance(a,from)-distance(b,from))};
+  render();
+  fitStarters();
+}
+// Once on a first visit, and when the visitor asks for places near them.
+// A view around the visitor is marked private so that it is never saved.
+function fitStarters(){
+  if(!fitStart||!ready||!starters?.places.length||starters.loading||starters.key!==startKey())return;
+  // The opening panel is still shrinking the map: fit once its final height is known.
+  const opening=(layout.getAnimations?.()||[]).filter(a=>a.playState==='running');
+  if(opening.length){
+    Promise.allSettled(opening.map(a=>a.finished)).then(fitStarters);
+    return;
+  }
+  fitStart=false;
+  privateCenter=!!user&&!farAway();
+  fitPoints([startBase(),...starters.places.map(coord)],80);
+}
+function startKey(){return startBase().map(v=>v.toFixed(4)).join()}
+function startSection(){
+  const section=document.createElement('section');
+  section.className='nearHome';
+  const head=document.createElement('div'),title=document.createElement('h2');
+  const near=user&&!farAway();
+  title.textContent=near?t('Near you','내 위치 근처'):t('Near ','')+local(config.home)+t('',' 근처');
+  head.append(title);
+  if(!user){
+    const button=document.createElement('button');
+    button.id='nearMe';
+    button.innerHTML=icon(5)+t('Use my location','내 위치로 보기');
+    button.onclick=locateStart;
+    head.append(button);
+  }
+  section.append(head);
+  if(farAway()){
+    const note=document.createElement('p'),km=(distance(places[0])/1000).toFixed(1);
+    note.textContent=t('You are '+km+' km from the guide area.','안내 지역에서 '+km+' km 떨어져 있어요.');
+    section.append(note);
+  }
+  const rows=document.createElement('div');
+  rows.innerHTML=starters.places.map(p=>'<button data-p="'+placeIndex(p)+'" class="place">'+badge(p[0])+'<span><b>'+nameOf(p)+'</b><small>'+cat(p[0])+'</small></span><em>'+dist(p,startBase())+'</em>'+icon(6)+'</button>').join('');
+  section.append(rows);
+  if(starters.failed){
+    const note=document.createElement('p'),retry=document.createElement('button');
+    note.textContent=t('Unable to load nearby places.','가까운 곳을 불러오지 못했어요.');
+    retry.id='retryStart';
+    retry.textContent=t('Retry','다시 시도');
+    retry.onclick=()=>{starters=null;render()};
+    section.append(note,retry);
+  }
+  return section;
 }
 function returnToArea(){
   pauseFollow();
@@ -615,11 +720,14 @@ function returnToArea(){
 function showNearestOnMap(){
   if(!ready||!nearest?.ids.length)return;
   pauseFollow();
-  const points=[user||originPoint,...nearest.ids.map(i=>coord(places[i]))];
-  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
   map.once('moveend',()=>searchArea()); // They are in view now: return to a normal result list.
+  fitPoints([user||originPoint,...nearest.ids.map(i=>coord(places[i]))]);
+}
+function fitPoints(points,top=126){
+  map.resize(); // The panel may have just changed the map height.
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
   map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],
-    {padding:{top:126,left:44,right:60,bottom:48},duration:250,maxZoom:config.fitMaxZoom});
+    {padding:{top,left:44,right:60,bottom:60},duration:250,maxZoom:config.fitMaxZoom});
 }
 let queryFrame=0;
 function cancelQuery(){
@@ -1137,20 +1245,25 @@ $('#allCategories').onclick=()=>selectCategory(-1);
 $('#browse').onkeydown=e=>{if(e.key==='Escape'&&!atMenu()){e.preventDefault();selectCategory(-1)}};
 function render(){renderHelp();panelLabel();updateRedo();document.documentElement.lang=kr?'ko':'en';$('#en').className=kr?'':'on';$('#ko').className=kr?'on':'';$('#home').innerHTML=categoryIcon(places[0][0])+htmlLabel(config.home);locationControls();$('#info').textContent=t('Guide & sources','안내 및 출처');
 const menu=atMenu();
+if(!menu||chosen>=0)fitStart=false;
 const query=$('#search').value.trim();
 const title=category>=0?cat(category):t('All places','전체 시설');
 $('#allCategories').hidden=menu;
 $('#allCategories span').textContent=t('Categories','분류')+'  /  '+title;
 $('h1').hidden=!menu;
-$('h1').textContent=t('Choose a category','시설 분류 선택');
+$('h1').textContent=t('What do you need?','무엇을 찾으세요?');
 $('#search').placeholder=category>=0?t('Search this category','이름·주소·초성 검색'):t('Search name or address','이름·주소·초성 검색');
 $('#search').setAttribute('aria-label',$('#search').placeholder);
 $('.chips').hidden=!menu;
 $('#list').hidden=menu;
 if(menu){
   const grid='<div class="ico" style="--c:#516876"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></div>';
-  $('.chips').innerHTML=[...categories.keys(),-2].map(i=>'<button data-id="'+i+'">'+(i<0?grid+t('All places','전체 시설'):badge(i)+cat(i))+'</button>').join('');
-  document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>selectCategory(+b.dataset.id));
+  $('.chips').innerHTML=menuOrder.map(i=>'<button data-id="'+i+'">'+(i<0?grid+t('All places','전체 시설'):badge(i)+cat(i))+'</button>').join('');
+  if(startIds.length&&chosen<0){
+    if(starters?.key!==startKey())findStarters(startKey());
+    $('.chips').append(startSection());
+  }
+  document.querySelectorAll('.chips [data-id]').forEach(b=>b.onclick=()=>selectCategory(+b.dataset.id));
 }
 const matches=menu?[]:matchingPlaces(query);
 const outside=!menu&&!matches.length&&!pending&&!failed&&!!lastView;
@@ -1200,7 +1313,9 @@ if(remaining){
   };
   $('#list').append(more);
 }
-document.querySelectorAll('.place').forEach(b=>b.onclick=()=>show(+b.dataset.p));renderPlace(chosen);draw(activeWalk?[]:ids);status()}
+document.querySelectorAll('.place').forEach(b=>b.onclick=()=>show(+b.dataset.p));renderPlace(chosen);
+const startPins=menu&&chosen<0&&starters?starters.places.map(placeIndex):[];
+draw(activeWalk?[]:menu?startPins:ids);status()}
 $('#search').oninput=queueQuery;
 $('#search').oncompositionend=queueQuery;
 $('#home').onclick=()=>{
@@ -1221,7 +1336,7 @@ function locationControls(){
   resume.setAttribute('aria-label',resume.title);
 }
 function pauseFollow(){
-  privateCenter=keepHome=false;
+  privateCenter=keepHome=fitStart=false;
   if(following){following=false;locationControls()}
 }
 function resumeFollow(){
@@ -1309,15 +1424,21 @@ function startTracking(){
 $('#gps').onclick=()=>{
   if(tracking)return stopTracking();
   if(user)return startTracking();
+  requestFix(()=>{render();resumeFollow()});
+};
+function locateStart(){
+  requestFix(()=>{fitStart=!farAway();render();fitStarters()});
+}
+function requestFix(onFix){
   const n=++gpsRequest;
   notice=t('Locating…','위치 확인 중…');status();
   function fail(){if(n!==gpsRequest)return;notice=t('Location unavailable · Using ','위치 확인 불가 · 기준점 ')+local(config.home);render()}
   if(!navigator.geolocation)return fail();
   navigator.geolocation.getCurrentPosition(({coords:c})=>{
     if(n!==gpsRequest)return;
-    user=[c.longitude,c.latitude];locationNotice();render();resumeFollow();
+    user=[c.longitude,c.latitude];locationNotice();onFix();
   },fail,{timeout:8000,enableHighAccuracy:true});
-};
+}
 function leaveMap(){
   ++gpsRequest;
   if(!tracking){++watchEpoch;if(user){user=null;render()}}
@@ -1337,6 +1458,10 @@ if(incoming!==null){
 if(!opened){
   restore();
   if(category!==-1)searchArea();else render();
+  // Never prompt on arrival: use the location only if this visitor already allowed it.
+  if(!savedView&&incoming===null)window.navigator?.permissions?.query?.({name:'geolocation'}).then(({state})=>{
+    if(state==='granted'&&!user&&atMenu()&&chosen<0)locateStart();
+  }).catch(()=>{});
 }
 restored=true;
 // Optional static boundaries. No location is sent to a geocoding service.
@@ -1359,16 +1484,18 @@ else {
 }
 function startMap(){try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:originPoint,zoom:config.initialZoom,attributionControl:true});syncPinSize();map.on('zoom',syncPinSize);map.on('dragstart',pauseFollow);map.on('movestart',e=>{if(e?.originalEvent)pauseFollow()});map.on('rotate',paintHeading);map.on('moveend',()=>{if(ready){updateRedo();remember()}});map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');map.once('load',()=>{
   ready=true;
+  map.resize();
   $('#plot').hidden=true;
   labels();
   if(overviewMoved){
     map.jumpTo({center:[overview.x,overview.y],zoom:Math.max(0,config.initialZoom+Math.log2(overview.zoom))});
   }else{
-    map.fitBounds(config.bounds,{padding:{top:67,left:28,right:28,bottom:72},duration:0,maxZoom:config.fitMaxZoom});
+    map.fitBounds(config.bounds,{padding:{top:67,left:28,right:layout.classList.contains('folded')?28:64,bottom:72},duration:0,maxZoom:config.fitMaxZoom});
     map.setPadding({top:0,left:0,right:0,bottom:0});
   }
   if(chosen<0)searchArea();
   else {render();paintWalk()}
+  fitStarters();
 })}catch{status()}}
 }
 // Finish the WebView's document load before requesting optional map assets.

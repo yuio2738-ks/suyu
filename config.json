@@ -31,6 +31,7 @@
   "initialZoom": 14,
   "fitMaxZoom": 16,
   "noticeRadiusMeters": 2000,
+  "start": ["hospital", "pharmacy", "metro", "convenience_store"],
   "categories": [
     {
       "id": "hospital",

@@ -4,9 +4,9 @@ const read=f=>fs.readFileSync(f,'utf8');
 const code=read('index.html').split('<script>')[1].split('</script>')[0];
 const base='https://example.org/guide/';
 const settle=async()=>{for(let i=0;i<20;i++)await new Promise(r=>setImmediate(r))};
-async function boot(){
+async function boot(broken=false){
  const ui={},handlers={},tiles=[],moves=[],notes=[],errors=[];
- let broken=false,inView=false,far=false;
+ let inView=false,far=false;
  const element=()=>({dataset:{},style:{setProperty(){}},kids:[],classList:{contains(){return false},add(){},toggle(){},remove(){}},
   append(...v){this.kids.push(...v)},prepend(v){notes.push(v)},replaceChildren(){},before(){},addEventListener(){},setAttribute(){},focus(){},querySelector:element,remove(){},clientWidth:375,clientHeight:317,offsetTop:10,offsetHeight:44,value:''});
  const $=k=>ui[k]??=element();
@@ -52,18 +52,18 @@ const names=html=>[...html.matchAll(/<b>(.*?)<\/b>/g)].map(m=>m[1]);
  assert.match(a.notes.at(-1).kids[0].textContent,/No matching places/);
  assert.deepEqual(a.errors,[]);
  // A network failure is never shown as "no hospitals", and can be retried.
- const b=await boot();
- b.setBroken(true);b.ctx.choose(0);await settle();
+ const b=await boot(true);
+ b.ctx.choose(0);await settle();
  assert.match(b.notes.at(-1).kids[0].textContent,/Unable to load nearby places/);
  b.setBroken(false);b.notes.at(-1).kids[1].onclick();await settle();
  assert.equal(names(b.$('#list').innerHTML).length,2);
  // Searching central Seoul, far from every place, finds nothing and loads nothing.
  const c=await boot();
- c.setFar(true);c.ctx.choose(0);await settle();
+ const loaded=c.tiles.length;c.setFar(true);c.ctx.choose(0);await settle();
  assert.deepEqual(names(c.$('#list').innerHTML),[]);
  assert.match(c.$('#foot').textContent,/0 places/);
  assert.match(c.notes.at(-1).kids[0].textContent,/No places here/);
- assert.equal(c.tiles.length,0);
+ assert.equal(c.tiles.length,loaded);
  c.$('#search').value='hyundai';c.$('#search').oninput();await settle();
  assert.deepEqual(names(c.$('#list').innerHTML),[]);
  // One tap returns to the guide area and searches again.
